@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block meta_description %}Корзина заказа — Grand Cinema. Просмотр выбранных сеансов, изменение количества билетов, оплата.{% endblock %}
+{% block meta_keywords %}корзина, заказ билетов, кинотеатр, Grand Cinema{% endblock %}
+
+{% block og_meta %}
+    <meta property="og:title" content="Корзина заказа — Grand Cinema">
+    <meta property="og:description" content="Просмотр и оплата выбранных сеансов.">
+    <meta property="og:type" content="website">
+{% endblock %}
+
+{% block title %}Корзина — Grand Cinema{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/cart.css' %}">{% endblock %}
+
+{% block breadcrumbs %}
+<nav aria-label="Навигационная цепочка">
+    <ol>
+        <li><a href="{% url 'index' %}">Главная</a></li>
+        <li aria-current="page">Корзина</li>
+    </ol>
+</nav>
+{% endblock %}
+
+{% block content %}
+<h2>Корзина заказа</h2>
+
+{% if messages %}
+    <section aria-label="Сообщения">
+        <ul>
+            {% for message in messages %}
+                <li>{{ message }}</li>
+            {% endfor %}
+        </ul>
+    </section>
+{% endif %}
+
+{% if items %}
+    <table border="1">
+        <caption>Выбранные сеансы</caption>
+        <thead>
+            <tr>
+                <th id="c-movie" scope="col">Фильм</th>
+                <th id="c-hall" scope="col">Зал</th>
+                <th id="c-time" scope="col">Дата и время</th>
+                <th id="c-price" scope="col">Цена за билет</th>
+                <th id="c-qty" scope="col">Количество</th>
+                <th id="c-total" scope="col">Сумма</th>
+                <th id="c-actions" scope="col">Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td headers="c-movie">
+                    <a href="{% url 'movie_detail' item.showtime.movie.id %}">
+                        {{ item.showtime.movie.title_ru }}
+                    </a>
+                </td>
+                <td headers="c-hall">{{ item.showtime.hall.name }}</td>
+                <td headers="c-time">
+                    <time datetime="{{ item.showtime.start_time|date:'Y-m-d\TH:i' }}">
+                        {{ item.showtime.start_time|date:"d.m.Y H:i" }}
+                    </time>
+                </td>
+                <td headers="c-price">{{ item.showtime.ticket_price }} BYN</td>
+                <td headers="c-qty">
+                    <form action="{% url 'update_cart_quantity' item.id %}" method="post" style="display:inline;">
+                        {% csrf_token %}
+                        <button type="submit" name="action" value="decrease"
+                                aria-label="Уменьшить количество для {{ item.showtime.movie.title_ru }}">
+                            −
+                        </button>
+                        <output>{{ item.quantity }}</output>
+                        <button type="submit" name="action" value="increase"
+                                aria-label="Увеличить количество для {{ item.showtime.movie.title_ru }}">
+                            +
+                        </button>
+                    </form>
+                </td>
+                <td headers="c-total"><strong>{{ item.get_total }} BYN</strong></td>
+                <td headers="c-actions">
+                    <form action="{% url 'remove_from_cart' item.id %}" method="post" style="display:inline;"
+                          onsubmit="return confirm('Удалить «{{ item.showtime.movie.title_ru }}» из корзины?');">
+                        {% csrf_token %}
+                        <button type="submit" aria-label="Удалить {{ item.showtime.movie.title_ru }} из корзины">
+                            🗑 Удалить
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="5" headers="c-total"><strong>Итого:</strong></td>
+                <td colspan="2" headers="c-total"><strong>{{ total }} BYN</strong></td>
+            </tr>
+        </tfoot>
+    </table>
+
+    <section aria-labelledby="cart-actions-heading">
+        <h3 id="cart-actions-heading">Действия с заказом</h3>
+        <p>
+            <a href="{% url 'checkout' %}">
+                <button type="button">💳 Оплатить</button>
+            </a>
+        </p>
+        <p>
+            <a href="{% url 'movies_list' %}">← Продолжить покупки</a>
+        </p>
+    </section>
+{% else %}
+    <section aria-labelledby="empty-cart-heading">
+        <h3 id="empty-cart-heading">Корзина пуста</h3>
+        <p>Вы ещё не добавили ни одного сеанса.</p>
+        <p><a href="{% url 'movies_list' %}">Перейти к афише →</a></p>
+    </section>
+{% endif %}
+{% endblock %}

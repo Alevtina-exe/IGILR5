@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block meta_description %}Подтверждение удаления новости — Grand Cinema.{% endblock %}
+{% block meta_keywords %}{% endblock %}
+{% block meta_extra %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+
+{% block title %}Удаление новости — Grand Cinema{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/articles.css' %}">{% endblock %}
+
+{% block user_nav %}
+<nav aria-label="Навигация пользователя">
+    <ul>
+        {% if user.is_authenticated %}
+            <li>Привет, <strong>{{ user.username }}</strong></li>
+            <li><a href="{% url 'profile' %}">Личный кабинет</a></li>
+            <li><a href="{% url 'cart' %}">Корзина</a></li>
+            <li>
+                <form action="{% url 'logout' %}" method="post" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit">Выйти</button>
+                </form>
+            </li>
+        {% endif %}
+    </ul>
+</nav>
+{% endblock %}
+
+{% block breadcrumbs %}
+<nav aria-label="Навигационная цепочка">
+    <ol>
+        <li><a href="{% url 'index' %}">Главная</a></li>
+        <li><a href="{% url 'news_list' %}">Новости</a></li>
+        <li aria-current="page">Удаление</li>
+    </ol>
+</nav>
+{% endblock %}
+
+{% block content %}
+<article>
+    <header>
+        <h2>Удаление новости</h2>
+    </header>
+
+    <p>
+        Вы уверены, что хотите <strong>безвозвратно</strong> удалить новость
+        «<cite>{{ article.title }}</cite>»?
+    </p>
+
+    <p>
+        <mark>Внимание!</mark> Это действие невозможно отменить.
+    </p>
+
+    <blockquote>
+        <p>{{ article.short_description }}</p>
+        <footer>
+            <p>
+                <time datetime="{{ article.created_at_utc|date:'Y-m-d\TH:i' }}">
+                    Опубликовано: {{ article.created_at_local|date:"d.m.Y H:i" }}
+                </time>
+            </p>
+        </footer>
+    </blockquote>
+
+    <form method="post" novalidate>
+        {% csrf_token %}
+        <p>
+            <button type="submit">Да, удалить</button>
+            <a href="{% url 'news_list' %}">Отмена</a>
+        </p>
+    </form>
+</article>
+{% endblock %}

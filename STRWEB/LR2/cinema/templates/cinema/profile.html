@@ -1,0 +1,386 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block meta_description %}Личный кабинет пользователя кинотеатра Grand Cinema — билеты, статистика, покупки.{% endblock %}
+{% block meta_keywords %}личный кабинет, профиль, Grand Cinema, билеты{% endblock %}
+{% block meta_extra %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+
+{% block og_meta %}
+    <meta property="og:title" content="Личный кабинет — Grand Cinema">
+    <meta property="og:description" content="Управление билетами и личными данными.">
+    <meta property="og:type" content="website">
+{% endblock %}
+
+{% block title %}Личный кабинет — Grand Cinema{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/profile.css' %}">{% endblock %}
+
+{% block user_nav %}
+<nav aria-label="Навигация пользователя">
+    <ul>
+        <li>Привет, <strong>{{ user.username }}</strong></li>
+        <li><a href="{% url 'profile' %}">Личный кабинет</a></li>
+        <li><a href="{% url 'cart' %}">Корзина</a></li>
+        <li>
+            <form action="{% url 'logout' %}" method="post" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit">Выйти</button>
+            </form>
+        </li>
+    </ul>
+</nav>
+{% endblock %}
+
+{% block page_nav %}
+<nav aria-label="Навигация по разделам кабинета">
+    <ul>
+        <li><a href="#section-profile">Мой профиль</a></li>
+        {% if is_employee %}
+            <li><a href="#section-stats">Статистика</a></li>
+            <li><a href="#section-clients">Клиенты</a></li>
+            <li><a href="#section-movies">Фильмы</a></li>
+            <li><a href="#section-charts">Графики</a></li>
+        {% else %}
+            <li><a href="#section-tickets">Мои билеты</a></li>
+        {% endif %}
+    </ul>
+</nav>
+{% endblock %}
+
+{% block breadcrumbs %}
+<nav aria-label="Навигационная цепочка">
+    <ol>
+        <li><a href="{% url 'index' %}">Главная</a></li>
+        <li aria-current="page">Личный кабинет</li>
+    </ol>
+</nav>
+{% endblock %}
+
+{% block content %}
+<h2>Личный кабинет</h2>
+
+<section id="section-profile" aria-labelledby="profile-heading">
+    <h3 id="profile-heading">Мой профиль</h3>
+
+    <article>
+        <header>
+            <h4>{{ user.get_full_name|default:user.username }}</h4>
+            {% if is_employee %}
+                <p><mark>Доступ: администрация</mark></p>
+            {% endif %}
+        </header>
+
+        {% if profile.photo %}
+        <figure>
+            <img src="{{ profile.photo.url }}"
+                 alt="Фото профиля {{ user.username }}"
+                 width="150" height="150" loading="lazy">
+            <figcaption>Фото профиля</figcaption>
+        </figure>
+        {% else %}
+        <figure>
+            <img src="{% static 'no-photo.png' %}"
+                 alt="Фото профиля отсутствует"
+                 width="150" height="150" loading="lazy">
+            <figcaption>Фото профиля отсутствует</figcaption>
+        </figure>
+        {% endif %}
+
+        <table border="1">
+            <caption>Личные данные пользователя</caption>
+            <tbody>
+                <tr>
+                    <th id="p-login" scope="row">Логин</th>
+                    <td headers="p-login">{{ user.username }}</td>
+                </tr>
+                <tr>
+                    <th id="p-email" scope="row">Email</th>
+                    <td headers="p-email">
+                        {% if user.email %}
+                            <a href="mailto:{{ user.email }}">{{ user.email }}</a>
+                        {% else %}
+                            Не указан
+                        {% endif %}
+                    </td>
+                </tr>
+                <tr>
+                    <th id="p-phone" scope="row">Телефон</th>
+                    <td headers="p-phone">{{ profile.phone|default:"Не указан" }}</td>
+                </tr>
+                <tr>
+                    <th id="p-birth" scope="row">Дата рождения</th>
+                    <td headers="p-birth">
+                        {% if profile.birth_date %}
+                            <time datetime="{{ profile.birth_date|date:'Y-m-d' }}">
+                                {{ profile.birth_date|date:"d.m.Y" }}
+                            </time>
+                        {% else %}
+                            Не указана
+                        {% endif %}
+                    </td>
+                </tr>
+                <tr>
+                    <th id="p-age" scope="row">Возраст</th>
+                    <td headers="p-age">
+                        {% if profile.age %}{{ profile.age }} лет{% else %}—{% endif %}
+                    </td>
+                </tr>
+                <tr>
+                    <th id="p-joined" scope="row">Дата регистрации</th>
+                    <td headers="p-joined">
+                        <time datetime="{{ user.date_joined|date:'Y-m-d\TH:i' }}">
+                            {{ user.date_joined|date:"d.m.Y H:i" }}
+                        </time>
+                    </td>
+                </tr>
+                <tr>
+                    <th id="p-lastlogin" scope="row">Последний вход</th>
+                    <td headers="p-lastlogin">
+                        {% if user.last_login %}
+                            <time datetime="{{ user.last_login|date:'Y-m-d\TH:i' }}">
+                                {{ user.last_login|date:"d.m.Y H:i" }}
+                            </time>
+                        {% else %}
+                            —
+                        {% endif %}
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <footer>
+            <p>
+                <a href="/admin/cinema/userprofile/{{ profile.id }}/change/">
+                    Редактировать профиль
+                </a>
+            </p>
+        </footer>
+    </article>
+</section>
+
+<hr>
+
+{% if is_employee %}
+
+<section id="section-stats" aria-labelledby="stats-heading">
+    <h3 id="stats-heading">Статистика кинотеатра</h3>
+
+    <table border="1">
+        <caption>Ключевые показатели</caption>
+        <thead>
+            <tr>
+                <th id="st-param" scope="col">Показатель</th>
+                <th id="st-value" scope="col">Значение</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td headers="st-param">Общая выручка</td>
+                <td headers="st-value"><strong>{{ total_sales_sum }} BYN</strong></td></tr>
+            <tr><td headers="st-param">Средний возраст клиентов</td>
+                <td headers="st-value">{{ avg_age }} лет</td></tr>
+            <tr><td headers="st-param">Медианный возраст клиентов</td>
+                <td headers="st-value">{{ median_age }} лет</td></tr>
+            <tr><td headers="st-param">Средняя стоимость билета</td>
+                <td headers="st-value">{{ avg_ticket_cost }} BYN</td></tr>
+            <tr><td headers="st-param">Медианная стоимость билета</td>
+                <td headers="st-value">{{ median_ticket_cost }} BYN</td></tr>
+            <tr><td headers="st-param">Мода цены билета</td>
+                <td headers="st-value">{{ mode_ticket_cost }} BYN</td></tr>
+            <tr><td headers="st-param">Самый популярный фильм</td>
+                <td headers="st-value">{{ top_movie_by_tickets.title_ru|default:"—" }}</td></tr>
+            <tr><td headers="st-param">Самый прибыльный фильм</td>
+                <td headers="st-value">{{ top_movie_by_revenue.title_ru|default:"—" }}</td></tr>
+        </tbody>
+    </table>
+</section>
+
+<hr>
+
+<section id="section-clients" aria-labelledby="clients-heading">
+    <h3 id="clients-heading">Зарегистрированные клиенты</h3>
+
+    {% if clients_alphabetical %}
+    <table border="1">
+        <caption>Список клиентов (в алфавитном порядке)</caption>
+        <thead>
+            <tr>
+                <th id="cl-num" scope="col">№</th>
+                <th id="cl-username" scope="col">Логин</th>
+                <th id="cl-name" scope="col">Имя</th>
+                <th id="cl-age" scope="col">Возраст</th>
+                <th id="cl-email" scope="col">Email</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for client in clients_alphabetical %}
+            <tr>
+                <td headers="cl-num">{{ forloop.counter }}</td>
+                <td headers="cl-username"><strong>{{ client.username }}</strong></td>
+                <td headers="cl-name">{{ client.get_full_name|default:"—" }}</td>
+                <td headers="cl-age">
+                    {% if client.profile.age %}{{ client.profile.age }} лет{% else %}—{% endif %}
+                </td>
+                <td headers="cl-email">
+                    {% if client.email %}
+                        <a href="mailto:{{ client.email }}">{{ client.email }}</a>
+                    {% else %}—{% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="5" headers="cl-username">
+                    Всего клиентов: <strong>{{ clients_alphabetical|length }}</strong>
+                </td>
+            </tr>
+        </tfoot>
+    </table>
+    {% else %}
+    <p>Клиентов пока нет.</p>
+    {% endif %}
+</section>
+
+<hr>
+
+<section id="section-movies" aria-labelledby="movies-heading">
+    <h3 id="movies-heading">Выручка по фильмам</h3>
+
+    {% if movies_alphabetical %}
+    <table border="1">
+        <caption>Продажи по фильмам</caption>
+        <thead>
+            <tr>
+                <th id="mv-title" scope="col">Фильм</th>
+                <th id="mv-sales" scope="col">Выручка (BYN)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for movie in movies_alphabetical %}
+            <tr>
+                <td headers="mv-title">{{ movie.title_ru }}</td>
+                <td headers="mv-sales">{{ movie.total_sales|default:0 }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+        <tfoot>
+            <tr>
+                <td headers="mv-title"><strong>Итого</strong></td>
+                <td headers="mv-sales"><strong>{{ total_sales_sum }} BYN</strong></td>
+            </tr>
+        </tfoot>
+    </table>
+    {% else %}
+    <p>Продаж пока нет.</p>
+    {% endif %}
+</section>
+
+<hr>
+
+<section id="section-charts" aria-labelledby="charts-heading">
+    <h3 id="charts-heading">Визуализация данных</h3>
+
+    {% if chart_sales %}
+    <figure>
+        <img src="data:image/png;base64,{{ chart_sales }}"
+             alt="График динамики прибыли за последний месяц"
+             width="720" loading="lazy">
+        <figcaption>Динамика прибыли за последний месяц (BYN)</figcaption>
+    </figure>
+    {% endif %}
+
+    {% if chart_reviews %}
+    <figure>
+        <img src="data:image/png;base64,{{ chart_reviews }}"
+             alt="Диаграмма распределения оценок пользователей"
+             width="480" loading="lazy">
+        <figcaption>Распределение оценок пользователей</figcaption>
+    </figure>
+    {% endif %}
+</section>
+
+{% else %}
+
+<section id="section-tickets" aria-labelledby="tickets-heading">
+    <h3 id="tickets-heading">Мои купленные билеты</h3>
+
+    {% if tickets %}
+    <table border="1">
+        <caption>Список ваших билетов</caption>
+        <thead>
+            <tr>
+                <th id="t-num" scope="col">№</th>
+                <th id="t-movie" scope="col">Фильм</th>
+                <th id="t-hall" scope="col">Зал</th>
+                <th id="t-time" scope="col">Дата и время</th>
+                <th id="t-row" scope="col">Ряд</th>
+                <th id="t-seat" scope="col">Место</th>
+                <th id="t-price" scope="col">Цена</th>
+                <th id="t-actions" scope="col">Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for ticket in tickets %}
+            <tr>
+                <td headers="t-num">{{ forloop.counter }}</td>
+                <td headers="t-movie">
+                    <a href="{% url 'movie_detail' ticket.showtime.movie.id %}">
+                        {{ ticket.showtime.movie.title_ru }}
+                    </a>
+                </td>
+                <td headers="t-hall">{{ ticket.showtime.hall.name }}</td>
+                <td headers="t-time">
+                    <time datetime="{{ ticket.showtime.start_time|date:'Y-m-d\TH:i' }}">
+                        {{ ticket.showtime.start_time|date:"d.m.Y H:i" }}
+                    </time>
+                </td>
+                <td headers="t-row">{{ ticket.row }}</td>
+                <td headers="t-seat">{{ ticket.seat }}</td>
+                <td headers="t-price">{{ ticket.showtime.ticket_price }} BYN</td>
+                <td headers="t-actions">
+                    <a href="{% url 'edit_ticket' ticket.id %}"
+                       aria-label="Изменить место для билета {{ ticket.id }}">
+                        Изменить место
+                    </a>
+                    |
+                    <a href="{% url 'delete_ticket' ticket.id %}"
+                       onclick="return confirm('Отменить бронь?');"
+                       aria-label="Отменить билет {{ ticket.id }}">
+                        Отменить
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="8" headers="t-movie">
+                    Всего билетов: <strong>{{ tickets|length }}</strong>
+                </td>
+            </tr>
+        </tfoot>
+    </table>
+    {% else %}
+    <p><em>У вас пока нет купленных билетов.</em></p>
+    <p>
+        <a href="{% url 'movies_list' %}">
+            <button type="button">Перейти к афише</button>
+        </a>
+    </p>
+    {% endif %}
+</section>
+
+{% endif %}
+
+<hr>
+
+<aside aria-labelledby="support-heading">
+    <h3 id="support-heading">Нужна помощь?</h3>
+    <address>
+        <p>Телефон: <a href="tel:+375291112233">+375 (29) 111-22-33</a></p>
+        <p>Email: <a href="mailto:info@grandcinema.by">info@grandcinema.by</a></p>
+    </address>
+    <p>
+        <a href="{% url 'faq_list' %}">Посмотреть частые вопросы →</a>
+    </p>
+</aside>
+{% endblock %}

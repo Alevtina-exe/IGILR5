@@ -1,0 +1,212 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block meta_description %}Политика конфиденциальности кинотеатра Grand Cinema — обработка и защита персональных данных пользователей.{% endblock %}
+{% block meta_keywords %}политика конфиденциальности, персональные данные, Grand Cinema, защита данных{% endblock %}
+
+{% block og_meta %}
+    <meta property="og:title" content="Политика конфиденциальности — Grand Cinema">
+    <meta property="og:description" content="Как мы обрабатываем и защищаем ваши персональные данные.">
+    <meta property="og:type" content="website">
+{% endblock %}
+
+{% block title %}Политика конфиденциальности — Grand Cinema{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/privacy.css' %}">{% endblock %}
+
+{% block page_nav %}
+<nav aria-label="Навигация по разделам политики">
+    <ul>
+        <li><a href="#p-general">Общие положения</a></li>
+        <li><a href="#p-data">Какие данные собираем</a></li>
+        <li><a href="#p-purposes">Цели обработки</a></li>
+        <li><a href="#p-cookies">Cookies</a></li>
+        <li><a href="#p-rights">Права пользователя</a></li>
+        <li><a href="#p-contacts">Контакты</a></li>
+    </ul>
+</nav>
+{% endblock %}
+
+{% block breadcrumbs %}
+<nav aria-label="Навигационная цепочка">
+    <ol>
+        <li><a href="{% url 'index' %}">Главная</a></li>
+        <li aria-current="page">Политика конфиденциальности</li>
+    </ol>
+</nav>
+{% endblock %}
+
+{% block content %}
+<article>
+    <header>
+        <h2>{{ policy.title|default:"Политика конфиденциальности" }}</h2>
+        <p>
+            <small>
+                Последнее обновление:
+                <time datetime="{{ policy.updated_at_utc|date:'Y-m-d' }}">
+                    {{ policy.updated_at_local|date:"d.m.Y" }}
+                </time>
+            </small>
+        </p>
+    </header>
+
+    <section id="p-general" aria-labelledby="p-general-heading">
+        <h3 id="p-general-heading">1. Общие положения</h3>
+        <p>
+            Настоящая Политика конфиденциальности (далее — «Политика») определяет порядок
+            обработки и защиты персональных данных пользователей сайта кинотеатра
+            <strong>Grand Cinema</strong> (далее — «Кинотеатр»).
+        </p>
+        <p>
+            Используя сайт, вы соглашаетесь с условиями данной Политики.
+            Если вы не согласны с условиями — пожалуйста, прекратите использование сайта.
+        </p>
+        <p>Термины и определения:</p>
+        <dl>
+            <dt><dfn>Персональные данные</dfn></dt>
+            <dd>Любая информация, относящаяся к прямо или косвенно определённому физическому лицу.</dd>
+
+            <dt><dfn>Обработка персональных данных</dfn></dt>
+            <dd>Любое действие с персональными данными: сбор, запись, хранение, использование, удаление.</dd>
+
+            <dt><dfn>Пользователь</dfn></dt>
+            <dd>Лицо, использующее сайт Grand Cinema.</dd>
+
+            <dt><dfn><abbr title="General Data Protection Regulation">GDPR</abbr></dfn></dt>
+            <dd>Общий регламент по защите данных Европейского союза.</dd>
+        </dl>
+    </section>
+
+    <hr>
+
+    <section id="p-data" aria-labelledby="p-data-heading">
+        <h3 id="p-data-heading">2. Какие данные мы собираем</h3>
+        <p>Мы можем собирать следующие категории данных:</p>
+
+        <table border="1">
+            <caption>Категории персональных данных</caption>
+            <thead>
+                <tr>
+                    <th id="d-category" scope="col">Категория</th>
+                    <th id="d-examples" scope="col">Примеры</th>
+                    <th id="d-source" scope="col">Источник</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td headers="d-category">Идентификационные</td>
+                    <td headers="d-examples">Логин, имя, фамилия, дата рождения</td>
+                    <td headers="d-source">Регистрация</td>
+                </tr>
+                <tr>
+                    <td headers="d-category">Контактные</td>
+                    <td headers="d-examples">Email, номер телефона</td>
+                    <td headers="d-source">Регистрация, оформление заказа</td>
+                </tr>
+                <tr>
+                    <td headers="d-category">Платёжные</td>
+                    <td headers="d-examples">Данные о покупках билетов</td>
+                    <td headers="d-source">Оформление заказа</td>
+                </tr>
+                <tr>
+                    <td headers="d-category">Технические</td>
+                    <td headers="d-examples">
+                        <abbr title="Internet Protocol">IP</abbr>-адрес, cookies, браузер
+                    </td>
+                    <td headers="d-source">Автоматически</td>
+                </tr>
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="3">Мы <strong>не собираем</strong> данные о политических взглядах, религии, здоровье.</td>
+                </tr>
+            </tfoot>
+        </table>
+    </section>
+
+    <hr>
+
+    <section id="p-purposes" aria-labelledby="p-purposes-heading">
+        <h3 id="p-purposes-heading">3. Цели обработки данных</h3>
+        <p>Ваши персональные данные обрабатываются в следующих целях:</p>
+        <ol>
+            <li>Регистрация и авторизация на сайте.</li>
+            <li>Оформление и оплата билетов на сеансы.</li>
+            <li>Отправка уведомлений о статусе заказа.</li>
+            <li>Улучшение качества обслуживания.</li>
+            <li>Информирование об акциях и специальных предложениях (при согласии).</li>
+            <li>Соблюдение требований законодательства.</li>
+        </ol>
+        <p>
+            <mark>Важно:</mark> мы не передаём ваши данные третьим лицам,
+            за исключением случаев, предусмотренных законом.
+        </p>
+    </section>
+
+    <hr>
+
+    <section id="p-cookies" aria-labelledby="p-cookies-heading">
+        <h3 id="p-cookies-heading">4. Использование Cookies</h3>
+        <p>
+            Сайт использует <dfn>cookies</dfn> — небольшие текстовые файлы, сохраняемые
+            в браузере пользователя. Они помогают:
+        </p>
+        <ul>
+            <li>сохранять сессию авторизации;</li>
+            <li>запоминать настройки отображения;</li>
+            <li>анализировать поведение пользователей.</li>
+        </ul>
+        <p>
+            Вы можете отключить cookies в настройках браузера,
+            однако это может повлиять на работу сайта.
+        </p>
+    </section>
+
+    <hr>
+
+    <section id="p-rights" aria-labelledby="p-rights-heading">
+        <h3 id="p-rights-heading">5. Ваши права</h3>
+        <p>Вы имеете право:</p>
+        <ul>
+            <li>получить доступ к своим персональным данным;</li>
+            <li>требовать исправления неточных данных;</li>
+            <li>требовать удаления данных («право на забвение»);</li>
+            <li>отозвать согласие на обработку;</li>
+            <li>подать жалобу в надзорный орган.</li>
+        </ul>
+        <p>
+            Для реализации любого из прав свяжитесь с нами через
+            <a href="{% url 'contacts' %}">контакты</a>.
+        </p>
+    </section>
+
+    <hr>
+
+    <section id="p-contacts" aria-labelledby="p-contacts-heading">
+        <h3 id="p-contacts-heading">6. Контакты</h3>
+        <p>По вопросам обработки персональных данных обращайтесь:</p>
+        <address>
+            <p><strong>ООО «Grand Cinema»</strong></p>
+            <p>220020, г. Минск, пр-т Победителей, д. 9</p>
+            <p>Телефон: <a href="tel:+375291112233">+375 (29) 111-22-33</a></p>
+            <p>Email: <a href="mailto:privacy@grandcinema.by">privacy@grandcinema.by</a></p>
+        </address>
+    </section>
+
+    <hr>
+
+    <blockquote>
+        <p>
+            «Мы уважаем вашу приватность и делаем всё, чтобы ваши данные оставались в безопасности».
+        </p>
+        <footer>
+            <p>— Администрация кинотеатра <cite>Grand Cinema</cite></p>
+        </footer>
+    </blockquote>
+
+    <footer>
+        <p>
+            <a href="{% url 'index' %}">← Вернуться на главную</a>
+        </p>
+    </footer>
+</article>
+{% endblock %}

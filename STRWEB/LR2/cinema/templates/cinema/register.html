@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block meta_description %}Регистрация нового пользователя кинотеатра Grand Cinema.{% endblock %}
+{% block meta_keywords %}регистрация, Grand Cinema, личный кабинет, аккаунт{% endblock %}
+{% block meta_extra %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+
+{% block og_meta %}
+    <meta property="og:title" content="Регистрация — Grand Cinema">
+    <meta property="og:description" content="Создайте аккаунт кинотеатра Grand Cinema за минуту.">
+    <meta property="og:type" content="website">
+{% endblock %}
+
+{% block title %}Регистрация — Grand Cinema{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/auth.css' %}">{% endblock %}
+
+{% block user_nav %}{% endblock %}
+
+{% block breadcrumbs %}
+<nav aria-label="Навигационная цепочка">
+    <ol>
+        <li><a href="{% url 'index' %}">Главная</a></li>
+        <li aria-current="page">Регистрация</li>
+    </ol>
+</nav>
+{% endblock %}
+
+{% block content %}
+<article>
+    <header>
+        <h2>Регистрация нового аккаунта</h2>
+        <p>Заполните форму — это займёт меньше минуты.</p>
+    </header>
+
+    {% if messages %}
+    <section aria-label="Сообщения об ошибках">
+        <ul>
+            {% for message in messages %}
+                <li role="alert">{{ message }}</li>
+            {% endfor %}
+        </ul>
+    </section>
+    {% endif %}
+
+    {% if form.errors %}
+    <section role="alert" aria-labelledby="reg-error-heading">
+        <h3 id="reg-error-heading">Ошибки в форме</h3>
+        <ul>
+            {% for field, errors in form.errors.items %}
+                {% for error in errors %}
+                    <li>{{ field }}: {{ error }}</li>
+                {% endfor %}
+            {% endfor %}
+        </ul>
+    </section>
+    {% endif %}
+
+    <form method="post" enctype="multipart/form-data" action="{% url 'register' %}" novalidate>
+        {% csrf_token %}
+
+        <fieldset>
+            <legend>Данные аккаунта</legend>
+
+            <p>
+                <label for="id_username">Логин (только латиница):</label>
+                <input type="text" id="id_username" name="username"
+                       placeholder="username" pattern="[a-zA-Z0-9_@+.]+"
+                       minlength="3" maxlength="150" autocomplete="username"
+                       title="Только латиница, цифры и символы @ . + - _" required>
+            </p>
+
+            <p>
+                <label for="id_password1">Пароль:</label>
+                <input type="password" id="id_password1" name="password1"
+                       placeholder="Минимум 8 символов" minlength="8" maxlength="128"
+                       autocomplete="new-password" required>
+            </p>
+
+            <p>
+                <label for="id_password2">Подтверждение пароля:</label>
+                <input type="password" id="id_password2" name="password2"
+                       placeholder="Повторите пароль" minlength="8" maxlength="128"
+                       autocomplete="new-password" required>
+            </p>
+        </fieldset>
+
+        <fieldset>
+            <legend>Личные данные</legend>
+
+            <p>
+                <label for="id_first_name">Имя:</label>
+                <input type="text" id="id_first_name" name="first_name"
+                       placeholder="Иван" maxlength="150" autocomplete="given-name">
+            </p>
+
+            <p>
+                <label for="id_last_name">Фамилия:</label>
+                <input type="text" id="id_last_name" name="last_name"
+                       placeholder="Иванов" maxlength="150" autocomplete="family-name">
+            </p>
+
+            <p>
+                <label for="id_email">Email:</label>
+                <input type="email" id="id_email" name="email"
+                       placeholder="example@mail.com" maxlength="254"
+                       autocomplete="email" required>
+            </p>
+
+            <p>
+                <label for="id_phone">Телефон:</label>
+                <input type="tel" id="id_phone" name="phone"
+                       placeholder="+375 (29) 123-45-67"
+                       pattern="\+375\s?\(\d{2}\)\s?\d{3}-\d{2}-\d{2}"
+                       autocomplete="tel" title="Формат: +375 (XX) XXX-XX-XX" required>
+            </p>
+
+            <p>
+                <label for="id_birth_date">Дата рождения:</label>
+                <input type="date" id="id_birth_date" name="birth_date"
+                       autocomplete="bday" required>
+            </p>
+        </fieldset>
+
+        <fieldset>
+            <legend>Фото профиля</legend>
+            <p>
+                <label for="id_photo">Загрузите фото (необязательно):</label>
+                <input type="file" id="id_photo" name="photo"
+                       accept="image/png, image/jpeg, image/webp"
+                       title="PNG, JPEG или WEBP">
+            </p>
+        </fieldset>
+
+        <fieldset>
+            <legend>Согласие</legend>
+
+            <p>
+                <label>
+                    <input type="checkbox" name="agree_terms" required>
+                    Я согласен с
+                    <a href="{% url 'privacy_policy' %}" target="_blank">
+                        политикой конфиденциальности
+                    </a>
+                </label>
+            </p>
+
+            <p>
+                <label>
+                    <input type="checkbox" name="newsletter">
+                    Хочу получать новости и акции
+                </label>
+            </p>
+        </fieldset>
+
+        <p>
+            <button type="submit">Создать аккаунт</button>
+            <button type="reset">Очистить</button>
+        </p>
+    </form>
+
+    <hr>
+
+    <aside aria-labelledby="login-link-heading">
+        <h3 id="login-link-heading">Уже зарегистрированы?</h3>
+        <p>
+            <a href="{% url 'login' %}">Войти в личный кабинет →</a>
+        </p>
+    </aside>
+</article>
+{% endblock %}

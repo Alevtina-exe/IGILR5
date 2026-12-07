@@ -1,0 +1,252 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block meta_description %}Афиша кинотеатра Grand Cinema — актуальные фильмы, расписание сеансов, поиск и сортировка.{% endblock %}
+{% block meta_keywords %}афиша, фильмы, кинотеатр, Grand Cinema, сеансы, расписание{% endblock %}
+
+{% block og_meta %}
+    <meta property="og:title" content="Афиша фильмов — Grand Cinema">
+    <meta property="og:description" content="Актуальные фильмы и расписание сеансов в кинотеатре Grand Cinema.">
+    <meta property="og:type" content="website">
+{% endblock %}
+
+{% block title %}Афиша фильмов — Grand Cinema{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/catalog.css' %}">{% endblock %}
+
+{% block breadcrumbs %}
+<nav aria-label="Навигационная цепочка">
+    <ol>
+        <li><a href="{% url 'index' %}">Главная</a></li>
+        <li aria-current="page">Афиша</li>
+    </ol>
+</nav>
+{% endblock %}
+
+{% block content %}
+<h2>Афиша фильмов</h2>
+
+<p>
+    В нашем каталоге <strong>{{ movies|length }}</strong>
+    {% if movies|length == 1 %}фильм{% elif movies|length < 5 %}фильма{% else %}фильмов{% endif %}.
+    Выбирайте, что посмотреть!
+</p>
+
+<section aria-labelledby="filter-heading">
+    <h3 id="filter-heading">Поиск и фильтрация</h3>
+
+    <form action="{% url 'movies_list' %}" method="get" novalidate>
+        <fieldset>
+            <legend>Параметры поиска</legend>
+
+            <p>
+                <label for="search-input">Поиск по названию/описанию/режиссёру:</label>
+                <input type="search" id="search-input" name="search"
+                       value="{{ search_query }}" placeholder="Например: Матрица"
+                       maxlength="150" autocomplete="off">
+            </p>
+
+            <p>
+                <label for="genre-select">Жанр:</label>
+                <select id="genre-select" name="genre">
+                    <option value="">Все жанры</option>
+                    {% for genre in all_genres %}
+                        <option value="{{ genre.id }}"
+                                {% if request.GET.genre == genre.id|slugify %}selected{% endif %}>
+                            {{ genre.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </p>
+
+            <p>
+                <label for="country-select">Страна:</label>
+                <select id="country-select" name="country">
+                    <option value="">Все страны</option>
+                    {% for country in all_countries %}
+                        <option value="{{ country.id }}"
+                                {% if request.GET.country == country.id|slugify %}selected{% endif %}>
+                            {{ country.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </p>
+
+            <p>
+                <label for="ordering-select">Сортировка:</label>
+                <select id="ordering-select" name="ordering">
+                    <option value="title_ru" {% if sort_by == 'title_ru' %}selected{% endif %}>
+                        По названию (А→Я)
+                    </option>
+                    <option value="-title_ru" {% if sort_by == '-title_ru' %}selected{% endif %}>
+                        По названию (Я→А)
+                    </option>
+                    <option value="-rating" {% if sort_by == '-rating' %}selected{% endif %}>
+                        По рейтингу
+                    </option>
+                    <option value="duration" {% if sort_by == 'duration' %}selected{% endif %}>
+                        По длительности
+                    </option>
+                    <option value="-imdb_rating" {% if sort_by == '-imdb_rating' %}selected{% endif %}>
+                        По рейтингу IMDb
+                    </option>
+                    <option value="-release_year" {% if sort_by == '-release_year' %}selected{% endif %}>
+                        По году выхода
+                    </option>
+                </select>
+            </p>
+
+            <p>
+                <button type="submit">Применить фильтры</button>
+                <a href="{% url 'movies_list' %}">
+                    <button type="button">Сбросить</button>
+                </a>
+            </p>
+        </fieldset>
+    </form>
+
+    {% if search_query %}
+        <p>
+            <mark>Активный поиск:</mark> «{{ search_query }}».
+            <a href="{% url 'movies_list' %}">Очистить</a>.
+        </p>
+    {% endif %}
+</section>
+
+<hr>
+
+<section aria-labelledby="movies-heading">
+    <h3 id="movies-heading" hidden>Список фильмов</h3>
+
+    {% if movies %}
+    <ul>
+        {% for movie in movies %}
+        <li>
+            <article>
+                <header>
+                    <h4>
+                        <a href="{% url 'movie_detail' movie.id %}">{{ movie.title_ru }}</a>
+                    </h4>
+                    <p><em>{{ movie.title_en }}</em></p>
+                </header>
+
+                {% if movie.poster %}
+                <figure>
+                    <a href="{% url 'movie_detail' movie.id %}">
+                        <img src="{{ movie.poster.url }}"
+                             alt="Постер фильма {{ movie.title_ru }}" width="200" loading="lazy">
+                    </a>
+                    <figcaption>{{ movie.title_ru }}</figcaption>
+                </figure>
+                {% endif %}
+
+                <p>{{ movie.description|truncatewords:25 }}</p>
+
+                <table border="1">
+                    <caption>Характеристики фильма «{{ movie.title_ru }}»</caption>
+                    <tbody>
+                        <tr>
+                            <th id="mv-{{ movie.id }}-rating" scope="row">Рейтинг</th>
+                            <td headers="mv-{{ movie.id }}-rating">⭐ {{ movie.rating }} / 10</td>
+                        </tr>
+                        <tr>
+                            <th id="mv-{{ movie.id }}-imdb" scope="row">IMDb</th>
+                            <td headers="mv-{{ movie.id }}-imdb">{{ movie.imdb_rating }}</td>
+                        </tr>
+                        <tr>
+                            <th id="mv-{{ movie.id }}-director" scope="row">Режиссёр</th>
+                            <td headers="mv-{{ movie.id }}-director">{{ movie.director }}</td>
+                        </tr>
+                        <tr>
+                            <th id="mv-{{ movie.id }}-year" scope="row">Год</th>
+                            <td headers="mv-{{ movie.id }}-year">{{ movie.release_year }}</td>
+                        </tr>
+                        <tr>
+                            <th id="mv-{{ movie.id }}-duration" scope="row">Длительность</th>
+                            <td headers="mv-{{ movie.id }}-duration">{{ movie.duration }} мин.</td>
+                        </tr>
+                        <tr>
+                            <th id="mv-{{ movie.id }}-budget" scope="row">Бюджет</th>
+                            <td headers="mv-{{ movie.id }}-budget">${{ movie.budget }}</td>
+                        </tr>
+                        <tr>
+                            <th id="mv-{{ movie.id }}-genres" scope="row">Жанры</th>
+                            <td headers="mv-{{ movie.id }}-genres">
+                                {% for genre in movie.genres.all %}
+                                    {{ genre.name }}{% if not forloop.last %}, {% endif %}
+                                {% empty %}
+                                    —
+                                {% endfor %}
+                            </td>
+                        </tr>
+                        <tr>
+                            <th id="mv-{{ movie.id }}-countries" scope="row">Страны</th>
+                            <td headers="mv-{{ movie.id }}-countries">
+                                {% for country in movie.countries.all %}
+                                    {{ country.name }}{% if not forloop.last %}, {% endif %}
+                                {% empty %}
+                                    —
+                                {% endfor %}
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <footer>
+                    <p>
+                        <a href="{% url 'movie_detail' movie.id %}">Подробнее и купить билет →</a>
+                    </p>
+                </footer>
+            </article>
+
+            <hr>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p><em>По вашему запросу ничего не найдено. Попробуйте изменить фильтры.</em></p>
+    {% endif %}
+</section>
+
+<hr>
+
+{% if movies %}
+<section aria-labelledby="summary-heading">
+    <h3 id="summary-heading">Сводная таблица фильмов</h3>
+
+    <table border="1">
+        <caption>Все фильмы в прокате</caption>
+        <thead>
+            <tr>
+                <th id="sm-num" scope="col">№</th>
+                <th id="sm-title" scope="col">Название (рус.)</th>
+                <th id="sm-title-en" scope="col">Название (англ.)</th>
+                <th id="sm-rating" scope="col">Рейтинг</th>
+                <th id="sm-duration" scope="col">Длительность</th>
+                <th id="sm-year" scope="col">Год</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for movie in movies %}
+            <tr>
+                <td headers="sm-num">{{ forloop.counter }}</td>
+                <td headers="sm-title">
+                    <a href="{% url 'movie_detail' movie.id %}">{{ movie.title_ru }}</a>
+                </td>
+                <td headers="sm-title-en">{{ movie.title_en }}</td>
+                <td headers="sm-rating">{{ movie.rating }}</td>
+                <td headers="sm-duration">{{ movie.duration }} мин.</td>
+                <td headers="sm-year">{{ movie.release_year }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="6" headers="sm-title">
+                    Всего фильмов: <strong>{{ movies|length }}</strong>
+                </td>
+            </tr>
+        </tfoot>
+    </table>
+</section>
+{% endif %}
+{% endblock %}

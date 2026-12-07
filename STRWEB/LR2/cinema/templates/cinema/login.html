@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block meta_description %}Вход в личный кабинет кинотеатра Grand Cinema.{% endblock %}
+{% block meta_keywords %}вход, авторизация, личный кабинет, Grand Cinema{% endblock %}
+{% block meta_extra %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+
+{% block og_meta %}
+    <meta property="og:title" content="Вход — Grand Cinema">
+    <meta property="og:description" content="Войдите в личный кабинет кинотеатра Grand Cinema.">
+    <meta property="og:type" content="website">
+{% endblock %}
+
+{% block title %}Вход — Grand Cinema{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/auth.css' %}">{% endblock %}
+
+{% block user_nav %}{% endblock %}
+
+{% block breadcrumbs %}
+<nav aria-label="Навигационная цепочка">
+    <ol>
+        <li><a href="{% url 'index' %}">Главная</a></li>
+        <li aria-current="page">Вход</li>
+    </ol>
+</nav>
+{% endblock %}
+
+{% block content %}
+<article>
+    <header>
+        <h2>Вход в личный кабинет</h2>
+    </header>
+
+    {% if form.errors %}
+    <section role="alert" aria-labelledby="login-error-heading">
+        <h3 id="login-error-heading">Ошибка входа</h3>
+        <p><mark>Неверный логин или пароль.</mark> Попробуйте снова.</p>
+    </section>
+    {% endif %}
+
+    {% if messages %}
+    <section aria-label="Сообщения">
+        <ul>
+            {% for message in messages %}
+                <li>{{ message }}</li>
+            {% endfor %}
+        </ul>
+    </section>
+    {% endif %}
+
+    <form method="post" action="{% url 'login' %}" novalidate>
+        {% csrf_token %}
+
+        <fieldset>
+            <legend>Данные для входа</legend>
+
+            <p>
+                <label for="id_username">Логин:</label>
+                <input type="text" id="id_username" name="username"
+                       placeholder="Введите логин" pattern="[a-zA-Z0-9_@+.]+"
+                       minlength="3" maxlength="150" autocomplete="username" autofocus
+                       title="Только латиница, цифры и символы @ . + - _" required>
+            </p>
+
+            <p>
+                <label for="id_password">Пароль:</label>
+                <input type="password" id="id_password" name="password"
+                       placeholder="Введите пароль" minlength="6" maxlength="128"
+                       autocomplete="current-password" required>
+            </p>
+
+            <p>
+                <label>
+                    <input type="checkbox" name="remember_me">
+                    Запомнить меня
+                </label>
+            </p>
+        </fieldset>
+
+        <p>
+            <button type="submit">Войти</button>
+        </p>
+    </form>
+
+    <hr>
+
+    <aside aria-labelledby="register-link-heading">
+        <h3 id="register-link-heading">Ещё нет аккаунта?</h3>
+        <p>
+            <a href="{% url 'register' %}">
+                <button type="button">Зарегистрироваться</button>
+            </a>
+        </p>
+        <p>
+            Забыли пароль?
+            <a href="mailto:info@grandcinema.by">Напишите нам</a>.
+        </p>
+    </aside>
+</article>
+{% endblock %}

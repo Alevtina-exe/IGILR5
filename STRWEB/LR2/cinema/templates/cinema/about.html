@@ -1,0 +1,258 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block meta_description %}О компании Grand Cinema — история кинотеатра, реквизиты, сертификаты, видео о нас.{% endblock %}
+{% block meta_keywords %}о компании, Grand Cinema, история кинотеатра, реквизиты, сертификаты{% endblock %}
+
+{% block og_meta %}
+    <meta property="og:title" content="О компании — Grand Cinema">
+    <meta property="og:description" content="История, реквизиты и сертификаты кинотеатра Grand Cinema.">
+    <meta property="og:type" content="website">
+    {% if company_info.logo %}
+        <meta property="og:image" content="{{ company_info.logo.url }}">
+    {% endif %}
+{% endblock %}
+
+{% block title %}О компании — Grand Cinema{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/about.css' %}">{% endblock %}
+
+{% block page_nav %}
+<nav aria-label="Навигация по разделам страницы">
+    <ul>
+        <li><a href="#section-about">О нас</a></li>
+        <li><a href="#section-video">Видео</a></li>
+        <li><a href="#section-history">История</a></li>
+        <li><a href="#section-certificate">Сертификат</a></li>
+        <li><a href="#section-requisites">Реквизиты</a></li>
+        <li><a href="#section-audio">Аудио</a></li>
+    </ul>
+</nav>
+{% endblock %}
+
+{% block breadcrumbs %}
+<nav aria-label="Навигационная цепочка">
+    <ol>
+        <li><a href="{% url 'index' %}">Главная</a></li>
+        <li aria-current="page">О компании</li>
+    </ol>
+</nav>
+{% endblock %}
+
+{% block content %}
+<article>
+    <header>
+        <h2>{{ company_info.title|default:"О компании Grand Cinema" }}</h2>
+    </header>
+
+    <section id="section-about" aria-labelledby="about-heading">
+        <h3 id="about-heading">Кто мы</h3>
+
+        {% if company_info.logo %}
+        <figure>
+            <img src="{% static 'logo.jpg' %}" alt="Логотип {{ company_info.title }}" width="400" loading="lazy">
+            <figcaption>Официальный логотип компании</figcaption>
+        </figure>
+        {% else %}
+        <figure>
+            <img src="{% static 'logo.jpg' %}" alt="Логотип Grand Cinema" width="200" loading="lazy">
+            <figcaption>Официальный логотип компании</figcaption>
+        </figure>
+        {% endif %}
+
+        <p>{{ company_info.description }}</p>
+
+        <p>
+            Наш девиз: <q>Кино, которое объединяет</q>.
+            <abbr title="Grand Cinema">GC</abbr> — один из лучших кинотеатров Минска.
+            <mark>Работаем с 2005 года</mark>.
+        </p>
+
+        <p>
+            <dfn>Кинозал</dfn> — это помещение, оборудованное для показа фильмов
+            с использованием проектора и звуковой системы.
+        </p>
+    </section>
+
+    <hr>
+
+    <section id="section-video" aria-labelledby="video-heading">
+        <h3 id="video-heading">Видео о нас</h3>
+
+        <figure>
+            <video width="720" controls preload="metadata" poster="{% static 'logo.jpg' %}">
+                <source src="{% static 'video/about.mp4' %}" type="video/mp4">
+                <source src="{% static 'video/about.webm' %}" type="video/webm">
+                Ваш браузер не поддерживает видео.
+                <a href="{% static 'video/about.mp4' %}" download>Скачать видео</a>.
+            </video>
+            <figcaption>Презентация кинотеатра Grand Cinema (2026)</figcaption>
+        </figure>
+
+        <p>
+            Также можете посмотреть наше промо-видео с YouTube:
+        </p>
+
+        <figure>
+            <iframe width="720" height="405"
+                    src="https://www.youtube.com/embed/jkg25BlQrfk"
+                    title="Промо-ролик Grand Cinema"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+            </iframe>
+            <figcaption>Промо-ролик кинотеатра</figcaption>
+        </figure>
+    </section>
+
+    <hr>
+
+    <section id="section-history" aria-labelledby="history-heading">
+        <h3 id="history-heading">История компании по годам</h3>
+
+        {% if history %}
+        <table border="1">
+            <caption>Хронология ключевых событий Grand Cinema</caption>
+            <thead>
+                <tr>
+                    <th id="h-year" scope="col">Год</th>
+                    <th id="h-title" scope="col">Событие</th>
+                    <th id="h-desc" scope="col">Описание</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in history %}
+                <tr>
+                    <td headers="h-year">
+                        <time datetime="{{ item.year }}">{{ item.year }}</time>
+                    </td>
+                    <td headers="h-title"><strong>{{ item.title }}</strong></td>
+                    <td headers="h-desc">{{ item.description }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="3">Всего событий: <strong>{{ history|length }}</strong></td>
+                </tr>
+            </tfoot>
+        </table>
+        {% else %}
+        <p>История компании пока не заполнена.</p>
+        {% endif %}
+    </section>
+
+    <hr>
+
+    <section id="section-certificate" aria-labelledby="certificate-heading">
+        <h3 id="certificate-heading">Лицензия и сертификат качества</h3>
+
+        <blockquote>
+            <p>
+                Настоящим подтверждается, что кинотеатр
+                <strong>Grand Cinema</strong> является
+                <cite>сертифицированным объектом высшей категории</cite>
+                и имеет право на публичный показ фильмов.
+            </p>
+            <p>
+                <strong>Официальная лицензия кинотеатра</strong><br>
+                Выдана: <em>ООО «Гранд СинеМа»</em>
+            </p>
+            <p>
+                Регистрационный номер: <code>GC-2026-001</code><br>
+                Дата выдачи: <time datetime="2026-04-15">15 апреля 2026 г.</time><br>
+                Действительно до: <time datetime="2029-04-15">15 апреля 2029 г.</time>
+            </p>
+            <footer>
+                <p>Генеральный директор — <em>Волков А.С.</em></p>
+                <p>Председатель комиссии — <em>Ковалёва М.И.</em></p>
+            </footer>
+        </blockquote>
+
+        <figure>
+            <img src="{% static 'images/certificate.png' %}"
+                 alt="Лицензия и сертификат качества кинотеатра Grand Cinema"
+                 width="520"
+                 loading="lazy">
+            <figcaption>Официальная лицензия кинотеатра Grand Cinema</figcaption>
+        </figure>
+    </section>
+
+    <hr>
+
+    <section id="section-requisites" aria-labelledby="requisites-heading">
+        <h3 id="requisites-heading">Реквизиты компании</h3>
+
+        <table border="1">
+            <caption>Официальные реквизиты ООО «Grand Cinema»</caption>
+            <tbody>
+                <tr>
+                    <th id="r-name" scope="row">Полное наименование</th>
+                    <td headers="r-name">Общество с ограниченной ответственностью «Grand Cinema»</td>
+                </tr>
+                <tr>
+                    <th id="r-unp" scope="row">УНП</th>
+                    <td headers="r-unp">7731340252</td>
+                </tr>
+                <tr>
+                    <th id="r-address" scope="row">Юридический адрес</th>
+                    <td headers="r-address">220020, г. Минск, пр-т Победителей, д. 9</td>
+                </tr>
+                <tr>
+                    <th id="r-bank" scope="row">Банк</th>
+                    <td headers="r-bank">ОАО «Белгазпромбанк», г. Минск</td>
+                </tr>
+                <tr>
+                    <th id="r-account" scope="row">Расчётный счёт</th>
+                    <td headers="r-account">BY12 BELB 3012 0000 1234 5678 9012</td>
+                </tr>
+                <tr>
+                    <th id="r-phone" scope="row">Телефон / Email</th>
+                    <td headers="r-phone">
+                        <a href="tel:+375291112233">+375 (29) 111-22-33</a>,
+                        <a href="mailto:info@grandcinema.by">info@grandcinema.by</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p>
+            Документы для скачивания:
+            <a href="{% static 'docs/requisites.pdf' %}" download>скачать реквизиты (PDF)</a>,
+            <a href="{% static 'docs/certificate.pdf' %}" download>скачать сертификат (PDF)</a>.
+        </p>
+    </section>
+
+    <hr>
+
+    <section id="section-audio" aria-labelledby="audio-heading">
+        <h3 id="audio-heading">Аудиогид по кинотеатру</h3>
+
+        <figure>
+            <audio controls preload="metadata">
+                <source src="{% static 'audio/grand-cinema-jingle.m4a' %}" type="audio/mpeg">
+                <source src="{% static 'audio/grand-cinema-jingle.ogg' %}" type="audio/ogg">
+                Ваш браузер не поддерживает аудио.
+                <a href="{% static 'audio/grand-cinema-jingle.mp3' %}" download>Скачать аудио</a>.
+            </audio>
+            <figcaption>Джингл кинотеатра Grand Cinema</figcaption>
+        </figure>
+    </section>
+
+    <hr>
+
+    <section aria-labelledby="poem-heading">
+        <h3 id="poem-heading">О нашем деле</h3>
+
+        <pre>
+В тёмном зале свет погас,
+Фильм захватит нас сейчас.
+Смех и слёзы, страх и страсть —
+В этом магия, и власть.
+        </pre>
+
+        <pre>
+В тёмном зале свет погас,<br>Фильм захватит нас сейчас.<br>Смех и слёзы, страх и страсть —<br>В этом магия, и власть.
+        </pre>
+    </section>
+</article>
+{% endblock %}

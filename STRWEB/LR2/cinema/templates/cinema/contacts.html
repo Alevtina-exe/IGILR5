@@ -1,0 +1,185 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block meta_description %}Контакты кинотеатра Grand Cinema — адрес, телефон, карта проезда и сотрудники.{% endblock %}
+{% block meta_keywords %}контакты, кинотеатр, Grand Cinema, адрес, сотрудники, Минск{% endblock %}
+
+{% block og_meta %}
+    <meta property="og:title" content="Контакты — Grand Cinema">
+    <meta property="og:description" content="Адрес, телефоны и сотрудники кинотеатра Grand Cinema.">
+    <meta property="og:type" content="website">
+{% endblock %}
+
+{% block title %}Контакты — Grand Cinema{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/contacts.css' %}">{% endblock %}
+
+{% block page_nav %}
+<nav aria-label="Навигация по разделам страницы">
+    <ul>
+        <li><a href="#section-contacts">Контакты</a></li>
+        <li><a href="#section-map">Карта</a></li>
+        <li><a href="#section-staff">Наша команда</a></li>
+        <li><a href="#section-schedule">Режим работы</a></li>
+    </ul>
+</nav>
+{% endblock %}
+
+{% block footer_email %}<a href="mailto:hr@grandcinema.by">hr@grandcinema.by</a>{% endblock %}
+
+{% block breadcrumbs %}
+<nav aria-label="Навигационная цепочка">
+    <ol>
+        <li><a href="{% url 'index' %}">Главная</a></li>
+        <li aria-current="page">Контакты</li>
+    </ol>
+</nav>
+{% endblock %}
+
+{% block content %}
+<h2>Контакты кинотеатра «Grand Cinema»</h2>
+
+<section id="section-contacts" aria-labelledby="contacts-heading">
+    <h3 id="contacts-heading">Как с нами связаться</h3>
+
+    <address>
+        <p>
+            <strong>Адрес:</strong>
+            {{ address }}
+        </p>
+        <p>
+            <strong>Инфолиния:</strong>
+            <a href="tel:{{ phone|cut:' '|cut:'('|cut:')'|cut:'-' }}">{{ phone }}</a>
+        </p>
+        <p>
+            <strong>Email:</strong>
+            <a href="mailto:info@grandcinema.by">info@grandcinema.by</a>
+        </p>
+        <p>
+            <strong>Сайт:</strong>
+            <a href="{% url 'index' %}">grandcinema.by</a>
+        </p>
+    </address>
+
+    <p>
+        Мы всегда рады видеть вас! По любым вопросам обращайтесь к нашим сотрудникам.
+    </p>
+</section>
+
+<hr>
+
+<section id="section-map" aria-labelledby="map-heading">
+    <h3 id="map-heading">Мы на карте</h3>
+
+    <figure>
+        <iframe
+            src="https://yandex.ru/map-widget/v1/?ll=27.548500%2C53.908500&z=15&pt=27.548500,53.908500,pm2rdm"
+            width="720" height="450"
+            title="Карта: кинотеатр Grand Cinema на пр-те Победителей, 9, Минск"
+            allowfullscreen loading="lazy">
+        </iframe>
+        <figcaption>
+            Кинотеатр Grand Cinema расположен по адресу: {{ address }}
+        </figcaption>
+    </figure>
+
+    <p>
+        <a href="https://yandex.ru/maps/?text=Минск,+пр-т+Победителей,+9" target="_blank" rel="noopener">
+            Открыть в Яндекс.Картах →
+        </a>
+    </p>
+</section>
+
+<hr>
+
+<section id="section-staff" aria-labelledby="staff-heading">
+    <h3 id="staff-heading">Наша команда</h3>
+
+    {% if employees %}
+    <div class="staff-flex">
+        {% for employee in employees %}
+        <article class="staff-card">
+            <div class="staff-card__photo">
+                {% if employee.get_photo %}
+                    <img src="{{ employee.get_photo.url }}"
+                         alt="Фото сотрудника {{ employee.get_full_name }}" loading="lazy">
+                {% else %}
+                    <img src="{% static 'images/no-photo.png' %}"
+                         alt="Фото отсутствует" loading="lazy">
+                {% endif %}
+            </div>
+
+            <div class="staff-card__info">
+                <h4 class="staff-card__name">{{ employee.get_full_name }}</h4>
+                <p class="staff-card__position">{{ employee.position }}</p>
+                <p class="staff-card__desc">
+                    {{ employee.description|default:"Описание обязанностей не указано." }}
+                </p>
+
+                <ul class="staff-card__contacts">
+                    {% if employee.get_phone %}
+                    <li>
+                        <span class="staff-card__icon" aria-hidden="true">📞</span>
+                        <a href="tel:{{ employee.get_phone|cut:' '|cut:'('|cut:')'|cut:'-' }}">
+                            {{ employee.get_phone }}
+                        </a>
+                    </li>
+                    {% endif %}
+                    {% if employee.get_email %}
+                    <li>
+                        <span class="staff-card__icon" aria-hidden="true">✉️</span>
+                        <a href="mailto:{{ employee.get_email }}">{{ employee.get_email }}</a>
+                    </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+
+    <p class="staff-total">
+        Всего сотрудников: <strong>{{ employees|length }}</strong>
+    </p>
+    {% else %}
+    <p><em>Список сотрудников пока пуст.</em></p>
+    {% endif %}
+</section>
+
+<hr>
+
+<section id="section-schedule" aria-labelledby="schedule-heading">
+    <h3 id="schedule-heading">Режим работы</h3>
+
+    <table border="1">
+        <caption>График работы кинотеатра</caption>
+        <thead>
+            <tr>
+                <th id="s-day" scope="col">День недели</th>
+                <th id="s-hours" scope="col">Часы работы</th>
+                <th id="s-cashier" scope="col">Касса</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td headers="s-day">Понедельник — Четверг</td>
+                <td headers="s-hours">10:00 — 23:00</td>
+                <td headers="s-cashier">10:00 — 22:00</td>
+            </tr>
+            <tr>
+                <td headers="s-day">Пятница — Суббота</td>
+                <td headers="s-hours">10:00 — 02:00</td>
+                <td headers="s-cashier">10:00 — 01:00</td>
+            </tr>
+            <tr>
+                <td headers="s-day">Воскресенье</td>
+                <td headers="s-hours">10:00 — 24:00</td>
+                <td headers="s-cashier">10:00 — 23:00</td>
+            </tr>
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="3">Инфолиния работает <strong>круглосуточно</strong>.</td>
+            </tr>
+        </tfoot>
+    </table>
+</section>
+{% endblock %}

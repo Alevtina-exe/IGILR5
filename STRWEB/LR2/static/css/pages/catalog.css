@@ -1,0 +1,597 @@
+main > h2 {
+    text-align: center;
+    display: block;
+    margin: 0 auto var(--spacing-md);
+    max-width: 100%;
+    letter-spacing: 3px;
+}
+
+main > p {
+    text-align: center;
+    color: var(--color-text-muted);
+    max-width: 700px;
+    margin: 0 auto var(--spacing-lg);
+    font-style: italic;
+    font-size: 1rem;
+    text-indent: 0;
+}
+
+main > p strong {
+    color: var(--color-primary-light);
+    font-weight: 700;
+}
+
+/* Кнопка «+ Добавить фильм» */
+main > p > a > button {
+    margin-bottom: var(--spacing-lg);
+}
+
+
+/* search and filters */
+section[aria-labelledby="filter-heading"] {
+    max-width: 100%;
+    margin: var(--spacing-lg) 0;
+}
+
+section[aria-labelledby="filter-heading"] h3 {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    font-variant: normal;
+    text-transform: none;
+    letter-spacing: 2px;
+    color: var(--color-primary-light);
+    margin: 0 auto var(--spacing-md);
+    padding-bottom: var(--spacing-xs);
+    border-bottom: 1px solid rgba(230, 180, 34, 0.4);
+    display: block;
+    width: fit-content;
+    text-align: center;
+}
+
+section[aria-labelledby="filter-heading"] form {
+    background: linear-gradient(135deg, rgba(15, 36, 71, 0.5) 0%, rgba(10, 26, 53, 0.8) 100%);
+    border: 1px solid rgba(230, 180, 34, 0.2);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-lg);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.35);
+}
+
+section[aria-labelledby="filter-heading"] fieldset {
+    border: none;
+    padding: 0;
+    margin: 0;
+    background: transparent;
+
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--spacing-md);
+    align-items: end;
+}
+
+section[aria-labelledby="filter-heading"] legend {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 600;
+    font-variant: small-caps;
+    letter-spacing: 2px;
+    color: var(--color-primary-light);
+    padding: 0 var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+    grid-column: 1 / -1;
+}
+
+section[aria-labelledby="filter-heading"] fieldset > p {
+    margin: 0;
+    text-align: left;
+    text-indent: 0;
+}
+
+section[aria-labelledby="filter-heading"] label {
+    display: block;
+    font-family: var(--font-main);
+    font-weight: 600;
+    font-size: 0.75rem;
+    color: var(--color-primary);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+section[aria-labelledby="filter-heading"] input[type="search"],
+section[aria-labelledby="filter-heading"] input[type="number"],
+section[aria-labelledby="filter-heading"] select {
+    width: 100%;
+    padding: 10px 12px;
+    font-family: var(--font-main);
+    font-size: 0.9rem;
+    color: var(--color-text);
+    background: rgba(5, 14, 32, 0.7);
+    border: 1px solid rgba(230, 180, 34, 0.3);
+    border-radius: var(--radius-sm);
+    box-sizing: border-box;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+section[aria-labelledby="filter-heading"] input:focus,
+section[aria-labelledby="filter-heading"] select:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 2px rgba(230, 180, 34, 0.2);
+    background-color: rgba(5, 14, 32, 0.9);
+}
+
+section[aria-labelledby="filter-heading"] fieldset > p:has(button) {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    grid-column: 1 / -1;
+    justify-content: center;
+    margin-top: var(--spacing-md);
+    padding-top: var(--spacing-md);
+    border-top: 1px dashed rgba(230, 180, 34, 0.3);
+}
+
+section[aria-labelledby="filter-heading"] button {
+    min-width: 160px;
+    padding: 11px 22px;
+}
+
+section[aria-labelledby="filter-heading"] > p {
+    margin-top: var(--spacing-md);
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    text-indent: 0;
+}
+
+section[aria-labelledby="filter-heading"] > p mark {
+    background: linear-gradient(180deg, transparent 60%, rgba(230, 180, 34, 0.4) 60%);
+    color: var(--color-primary-light);
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 3px;
+}
+
+
+/* movie cards */
+section[aria-labelledby="movies-heading"] > ul,
+section[aria-labelledby="properties-heading"] > ul,
+#catalog > ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    grid-auto-flow: row;
+    grid-auto-rows: auto;
+    gap: 30px;
+    list-style: none;
+    padding: 0;
+    margin: 30px auto;
+    align-items: stretch;
+    height: auto;
+    min-height: 0;
+}
+
+section[aria-labelledby="movies-heading"] > ul > li,
+section[aria-labelledby="properties-heading"] > ul > li,
+#catalog > ul > li {
+    display: flex;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+section[aria-labelledby="movies-heading"] > ul > li > hr,
+section[aria-labelledby="properties-heading"] > ul > li > hr,
+#catalog > ul > li > hr {
+    display: none;
+}
+
+
+section[aria-labelledby="movies-heading"] article,
+section[aria-labelledby="properties-heading"] article,
+#catalog article {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    background: linear-gradient(180deg, rgba(15, 36, 71, 0.65) 0%, rgba(10, 26, 53, 0.9) 100%);
+    border: 1px solid rgba(230, 180, 34, 0.25);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    padding: 0;
+    margin: 0;
+}
+
+section[aria-labelledby="movies-heading"] article:hover,
+section[aria-labelledby="properties-heading"] article:hover,
+#catalog article:hover {
+    transform: translateY(-6px);
+    border-color: rgba(230, 180, 34, 0.6);
+    box-shadow:
+        0 16px 40px rgba(0, 0, 0, 0.55),
+        0 0 35px rgba(230, 180, 34, 0.2);
+}
+
+section[aria-labelledby="movies-heading"] article::before {
+    content: "🎬";
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 3;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, rgba(230, 180, 34, 0.9) 0%, rgba(184, 134, 11, 0.9) 100%);
+    color: var(--color-bg-dark);
+    border-radius: 50%;
+    font-size: 1.1rem;
+    box-shadow:
+        0 4px 12px rgba(230, 180, 34, 0.5),
+        0 0 0 3px rgba(5, 14, 32, 0.8);
+    pointer-events: none;
+}
+
+section[aria-labelledby="movies-heading"] article > header,
+section[aria-labelledby="properties-heading"] article > header,
+#catalog article > header {
+    padding: 20px 22px 14px;
+    padding-right: 70px;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(230, 180, 34, 0.15);
+    margin: 0;
+}
+
+section[aria-labelledby="movies-heading"] article > header h4,
+section[aria-labelledby="properties-heading"] article > header h3,
+#catalog article > header h3 {
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--color-primary-light);
+    letter-spacing: 0.5px;
+    line-height: 1.3;
+    margin: 0 0 6px 0;
+    transition: color 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+section[aria-labelledby="movies-heading"] article > header h4 a,
+section[aria-labelledby="properties-heading"] article > header h3 a,
+#catalog article > header h3 a {
+    color: inherit;
+    text-decoration: none;
+}
+
+section[aria-labelledby="movies-heading"] article > header h4 a:hover,
+section[aria-labelledby="properties-heading"] article > header h3 a:hover,
+#catalog article > header h3 a:hover {
+    color: #ffffff;
+}
+
+section[aria-labelledby="movies-heading"] article > header p,
+section[aria-labelledby="properties-heading"] article > header p,
+#catalog article > header p {
+    font-family: var(--font-main);
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    margin: 0;
+    text-align: left;
+    text-indent: 0;
+    font-style: italic;
+    letter-spacing: 0.5px;
+}
+
+section[aria-labelledby="movies-heading"] article > header em,
+#catalog article > header em {
+    color: var(--color-primary);
+    font-style: italic;
+    font-weight: 500;
+}
+
+section[aria-labelledby="movies-heading"] article > figure,
+section[aria-labelledby="properties-heading"] article > figure,
+#catalog article > figure,
+section[aria-labelledby="movies-heading"] article > a,
+#catalog article > a {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+    height: 260px;
+    background: #050e20;
+    display: block;
+}
+
+section[aria-labelledby="movies-heading"] article > figure img,
+section[aria-labelledby="properties-heading"] article > figure img,
+#catalog article > figure img,
+section[aria-labelledby="movies-heading"] article > a img,
+#catalog article > a img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+section[aria-labelledby="movies-heading"] article:hover > figure img,
+section[aria-labelledby="properties-heading"] article:hover > figure img,
+#catalog article:hover > figure img,
+section[aria-labelledby="movies-heading"] article:hover > a img,
+#catalog article:hover > a img {
+    transform: scale(1.06);
+}
+
+section[aria-labelledby="movies-heading"] article > figure figcaption,
+section[aria-labelledby="properties-heading"] article > figure figcaption,
+#catalog article > figure figcaption {
+    display: none;
+}
+
+section[aria-labelledby="movies-heading"] article > p,
+#catalog article > p {
+    padding: 0 22px;
+    margin: 16px 0;
+    font-family: var(--font-main);
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    line-height: 1.6;
+    text-align: left;
+    text-indent: 0;
+
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    max-height: 4.8em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+section[aria-labelledby="movies-heading"] article > p::first-letter,
+#catalog article > p::first-letter {
+    font-size: inherit !important;
+    font-family: inherit !important;
+    font-weight: inherit !important;
+    color: inherit !important;
+    float: none !important;
+    line-height: inherit !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+
+section[aria-labelledby="movies-heading"] article > table,
+#catalog article > table {
+    margin: 0 22px 20px;
+    width: calc(100% - 44px);
+    border-collapse: collapse;
+    background: rgba(5, 14, 32, 0.5);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    font-family: var(--font-main);
+}
+
+section[aria-labelledby="movies-heading"] article > table caption,
+#catalog article > table caption {
+    display: none;
+}
+
+section[aria-labelledby="movies-heading"] article > table th,
+section[aria-labelledby="movies-heading"] article > table td,
+#catalog article > table th,
+#catalog article > table td {
+    padding: 8px 12px;
+    font-size: 0.82rem;
+    border: none;
+    border-bottom: 1px solid rgba(230, 180, 34, 0.1);
+    text-align: left;
+    vertical-align: middle;
+    color: var(--color-text);
+}
+
+section[aria-labelledby="movies-heading"] article > table tr:last-child th,
+section[aria-labelledby="movies-heading"] article > table tr:last-child td,
+#catalog article > table tr:last-child th,
+#catalog article > table tr:last-child td {
+    border-bottom: none;
+}
+
+section[aria-labelledby="movies-heading"] article > table th,
+#catalog article > table th {
+    background: rgba(230, 180, 34, 0.06);
+    color: var(--color-primary-light);
+    font-weight: 600;
+    width: 45%;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    font-size: 0.72rem;
+}
+
+section[aria-labelledby="movies-heading"] article > table td,
+#catalog article > table td {
+    background: transparent;
+    color: var(--color-text-muted);
+    font-weight: 500;
+}
+
+
+section[aria-labelledby="movies-heading"] article > footer,
+section[aria-labelledby="properties-heading"] article > footer,
+#catalog article > footer {
+    margin-top: auto;
+    padding: 16px 22px;
+    background: rgba(5, 14, 32, 0.7);
+    border-top: 1px solid rgba(230, 180, 34, 0.15);
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+}
+
+section[aria-labelledby="movies-heading"] article > footer p,
+section[aria-labelledby="properties-heading"] article > footer p,
+#catalog article > footer p {
+    margin: 0;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    text-indent: 0;
+    width: 100%;
+    justify-content: space-between;
+}
+
+section[aria-labelledby="movies-heading"] article > footer a,
+section[aria-labelledby="properties-heading"] article > footer a,
+#catalog article > footer a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 18px;
+    background: transparent;
+    border: 1px solid rgba(230, 180, 34, 0.5);
+    border-radius: 20px;
+    color: var(--color-primary-light) !important;
+    font-family: var(--font-main);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    flex: 1 1 auto;
+    text-align: center;
+}
+
+section[aria-labelledby="movies-heading"] article > footer a:hover,
+section[aria-labelledby="properties-heading"] article > footer a:hover,
+#catalog article > footer a:hover {
+    background: linear-gradient(135deg, #ffd54f 0%, #e6b422 100%);
+    color: var(--color-bg-dark) !important;
+    border-color: var(--color-primary);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(230, 180, 34, 0.4);
+}
+
+/* Первая кнопка — «Подробнее» — золотая */
+section[aria-labelledby="movies-heading"] article > footer a:first-child,
+section[aria-labelledby="properties-heading"] article > footer a:first-child,
+#catalog article > footer a:first-child {
+    background: linear-gradient(135deg, rgba(255, 213, 79, 0.95) 0%, rgba(230, 180, 34, 0.95) 100%);
+    color: var(--color-bg-dark) !important;
+    border-color: rgba(230, 180, 34, 0.7);
+    box-shadow: 0 4px 15px rgba(230, 180, 34, 0.3);
+}
+
+section[aria-labelledby="movies-heading"] article > footer a:first-child:hover,
+section[aria-labelledby="properties-heading"] article > footer a:first-child:hover,
+#catalog article > footer a:first-child:hover {
+    background: linear-gradient(135deg, #ffd54f 0%, #ff8c00 100%);
+    color: #ffffff !important;
+}
+
+/* summary table */
+section[aria-labelledby="summary-heading"] {
+    margin: var(--spacing-xl) 0;
+}
+
+section[aria-labelledby="summary-heading"] h3 {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-variant: normal;
+    text-transform: none;
+    letter-spacing: 2px;
+    color: var(--color-primary-light);
+    text-align: center;
+    margin: 0 auto var(--spacing-lg);
+    padding-bottom: var(--spacing-xs);
+    border-bottom: 1px solid rgba(230, 180, 34, 0.4);
+    display: block;
+    width: fit-content;
+}
+
+section[aria-labelledby="summary-heading"] table {
+    max-width: 1000px;
+    margin: var(--spacing-md) auto;
+}
+
+
+
+@media (max-width: 900px) {
+    section[aria-labelledby="movies-heading"] > ul,
+    section[aria-labelledby="properties-heading"] > ul,
+    #catalog > ul {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 20px;
+    }
+
+    section[aria-labelledby="movies-heading"] article > figure,
+    section[aria-labelledby="properties-heading"] article > figure,
+    #catalog article > figure,
+    section[aria-labelledby="movies-heading"] article > a,
+    #catalog article > a {
+        height: 220px;
+    }
+
+    section[aria-labelledby="filter-heading"] fieldset {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    main > h2 {
+        font-size: 1.4rem;
+        letter-spacing: 1.5px;
+    }
+
+    section[aria-labelledby="movies-heading"] > ul,
+    section[aria-labelledby="properties-heading"] > ul,
+    #catalog > ul {
+        grid-template-columns: 1fr;
+    }
+
+    section[aria-labelledby="movies-heading"] article > figure,
+    section[aria-labelledby="properties-heading"] article > figure,
+    #catalog article > figure,
+    section[aria-labelledby="movies-heading"] article > a,
+    #catalog article > a {
+        height: 240px;
+    }
+
+    section[aria-labelledby="movies-heading"] article > header h4,
+    section[aria-labelledby="properties-heading"] article > header h3,
+    #catalog article > header h3 {
+        font-size: 1.05rem;
+    }
+
+    section[aria-labelledby="movies-heading"] article > footer p,
+    section[aria-labelledby="properties-heading"] article > footer p,
+    #catalog article > footer p {
+        flex-direction: column;
+    }
+
+    section[aria-labelledby="movies-heading"] article > footer a,
+    section[aria-labelledby="properties-heading"] article > footer a,
+    #catalog article > footer a {
+        width: 100%;
+    }
+
+    section[aria-labelledby="filter-heading"] fieldset {
+        grid-template-columns: 1fr;
+    }
+
+    section[aria-labelledby="filter-heading"] button {
+        width: 100%;
+    }
+
+    section[aria-labelledby="summary-heading"] table {
+        font-size: 0.78rem;
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}

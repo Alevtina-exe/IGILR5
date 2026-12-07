@@ -1,0 +1,249 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block meta_description %}Grand Cinema — кинотеатр в Минске. Расписание сеансов, покупка билетов онлайн, новости кино.{% endblock %}
+{% block meta_keywords %}кинотеатр, Минск, билеты, фильмы, сеансы, Grand Cinema{% endblock %}
+
+{% block og_meta %}
+    <meta property="og:title" content="Grand Cinema — кинотеатр в Минске">
+    <meta property="og:description" content="Современный кинотеатр с комфортными залами и новейшим оборудованием.">
+    <meta property="og:type" content="website">
+{% endblock %}
+
+{% block title %}Grand Cinema — Главная{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/animations.css' %}">
+    <link rel="stylesheet" href="{% static 'css/pages/home.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="hero-cinema" aria-label="Анимация кинотеатра">
+
+    <div class="hero-cinema__stars">
+        <span class="hero-cinema__star" style="top: 8%; left: 12%;"></span>
+        <span class="hero-cinema__star" style="top: 15%; left: 25%; animation-delay: 0.5s;"></span>
+        <span class="hero-cinema__star" style="top: 5%; left: 45%; animation-delay: 1s;"></span>
+        <span class="hero-cinema__star" style="top: 20%; left: 65%; animation-delay: 1.5s;"></span>
+        <span class="hero-cinema__star" style="top: 10%; left: 82%; animation-delay: 0.3s;"></span>
+        <span class="hero-cinema__star" style="top: 25%; left: 92%; animation-delay: 0.8s;"></span>
+        <span class="hero-cinema__star" style="top: 30%; left: 5%; animation-delay: 1.2s;"></span>
+        <span class="hero-cinema__star" style="top: 6%; left: 60%; animation-delay: 2s;"></span>
+        <span class="hero-cinema__star" style="top: 18%; left: 38%; animation-delay: 1.8s;"></span>
+    </div>
+
+    <div class="hero-cinema__dust">
+        <span class="hero-cinema__dust-particle"></span>
+        <span class="hero-cinema__dust-particle"></span>
+        <span class="hero-cinema__dust-particle"></span>
+        <span class="hero-cinema__dust-particle"></span>
+        <span class="hero-cinema__dust-particle"></span>
+        <span class="hero-cinema__dust-particle"></span>
+        <span class="hero-cinema__dust-particle"></span>
+        <span class="hero-cinema__dust-particle"></span>
+    </div>
+
+    <div class="hero-cinema__carpet" aria-hidden="true"></div>
+
+    <div class="hero-cinema__seats" aria-hidden="true">
+        <div class="hero-cinema__seat-row hero-cinema__seat-row--1">
+            <span class="hero-cinema__seat"></span><span class="hero-cinema__seat"></span>
+            <span class="hero-cinema__seat"></span><span class="hero-cinema__seat"></span>
+            <span class="hero-cinema__seat"></span><span class="hero-cinema__seat"></span>
+            <span class="hero-cinema__seat"></span><span class="hero-cinema__seat"></span>
+            <span class="hero-cinema__seat"></span><span class="hero-cinema__seat"></span>
+        </div>
+        <div class="hero-cinema__seat-row hero-cinema__seat-row--2">
+            <span class="hero-cinema__seat"></span><span class="hero-cinema__seat"></span>
+            <span class="hero-cinema__seat"></span><span class="hero-cinema__seat"></span>
+            <span class="hero-cinema__seat"></span><span class="hero-cinema__seat"></span>
+            <span class="hero-cinema__seat"></span><span class="hero-cinema__seat"></span>
+            <span class="hero-cinema__seat"></span><span class="hero-cinema__seat"></span>
+        </div>
+        <div class="hero-cinema__seat-row hero-cinema__seat-row--3">
+            <span class="hero-cinema__seat"></span><span class="hero-cinema__seat"></span>
+            <span class="hero-cinema__seat"></span><span class="hero-cinema__seat"></span>
+            <span class="hero-cinema__seat"></span><span class="hero-cinema__seat"></span>
+            <span class="hero-cinema__seat"></span><span class="hero-cinema__seat"></span>
+            <span class="hero-cinema__seat"></span><span class="hero-cinema__seat"></span>
+        </div>
+        <div class="hero-cinema__seat-row hero-cinema__seat-row--4">
+            <span class="hero-cinema__seat"></span><span class="hero-cinema__seat"></span>
+            <span class="hero-cinema__seat"></span><span class="hero-cinema__seat"></span>
+            <span class="hero-cinema__seat"></span><span class="hero-cinema__seat"></span>
+            <span class="hero-cinema__seat"></span><span class="hero-cinema__seat"></span>
+            <span class="hero-cinema__seat"></span><span class="hero-cinema__seat"></span>
+        </div>
+    </div>
+
+    <div class="hero-cinema__screen">
+        <span class="hero-cinema__screen-text">СЕАНС НАЧИНАЕТСЯ...</span>
+    </div>
+
+    <div class="hero-cinema__projector" aria-hidden="true">
+        <div class="hero-cinema__projector-body">
+            <div class="hero-cinema__projector-lens"></div>
+        </div>
+        <div class="hero-cinema__projector-stand"></div>
+    </div>
+
+    <div class="hero-cinema__beam" aria-hidden="true"></div>
+
+    <div class="hero-cinema__viewer" aria-hidden="true">
+        <div class="hero-cinema__viewer-head">
+            <div class="hero-cinema__viewer-eye hero-cinema__viewer-eye--left"></div>
+            <div class="hero-cinema__viewer-eye hero-cinema__viewer-eye--right"></div>
+            <div class="hero-cinema__viewer-mouth"></div>
+        </div>
+        <div class="hero-cinema__viewer-cola">
+            <div class="hero-cinema__cola-cup">
+                <div class="hero-cinema__cola-straw"></div>
+                <div class="hero-cinema__cola-face">
+                    <div class="hero-cinema__cola-eye hero-cinema__cola-eye--left"></div>
+                    <div class="hero-cinema__cola-eye hero-cinema__cola-eye--right"></div>
+                    <div class="hero-cinema__cola-mouth"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="hero-cinema__brand" aria-hidden="true">
+        <span class="hero-cinema__brand-title">Grand Cinema</span>
+        <span class="hero-cinema__brand-subtitle">Кино, которое объединяет</span>
+    </div>
+
+</section>
+
+{% if banners %}
+<section aria-labelledby="banners-heading">
+    <h2 id="banners-heading">Акции и предложения</h2>
+    {% for banner in banners %}
+    <figure>
+        {% if banner.link %}
+            <a href="{{ banner.link }}">
+                <img src="{{ banner.image.url }}" alt="{{ banner.title }}" width="100%" loading="lazy">
+            </a>
+        {% else %}
+            <img src="{{ banner.image.url }}" alt="{{ banner.title }}" width="100%" loading="lazy">
+        {% endif %}
+        <figcaption>{{ banner.title }}</figcaption>
+    </figure>
+    {% endfor %}
+</section>
+<hr>
+{% endif %}
+
+<section aria-labelledby="welcome-heading">
+    <h2 id="welcome-heading">Добро пожаловать в <mark>Grand Cinema</mark>!</h2>
+    <p>
+        Мы — современный кинотеатр с комфортными залами и новейшим оборудованием.
+        <br>
+        <strong>Наш девиз:</strong> <q>Кино, которое объединяет</q>.
+    </p>
+    <p>
+        <dfn>Кинематограф</dfn> — это вид современного искусства, произведения которого создаются с помощью киносъёмки.
+    </p>
+</section>
+
+<hr>
+
+<section aria-labelledby="catalog-heading">
+    <h2 id="catalog-heading">Наш каталог фильмов</h2>
+    <ul>
+        {% for movie in movies %}
+        <li>
+            <a href="{% url 'movie_detail' movie.id %}">
+                <strong>{{ movie.title_ru }}</strong>
+            </a>
+            ({{ movie.title_en }}) — {{ movie.duration }} мин.
+            <p>{{ movie.genres.all|join:", " }}</p>
+        </li>
+        {% empty %}
+        <li>Фильмы временно отсутствуют.</li>
+        {% endfor %}
+    </ul>
+    <p><a href="{% url 'movies_list' %}">Смотреть все фильмы →</a></p>
+</section>
+
+<hr>
+
+<section aria-labelledby="last-news-heading">
+    <h2 id="last-news-heading">Последняя новость</h2>
+    {% if latest_news %}
+    <article>
+        <h3>
+            <a href="{% url 'news_list' %}">{{ latest_news.title }}</a>
+        </h3>
+        <p>
+            <time datetime="{{ latest_news.created_at_utc|date:'Y-m-d' }}">
+                {{ latest_news.created_at_local|date:"d.m.Y H:i" }}
+            </time>
+            (UTC: {{ latest_news.created_at_utc|date:"d.m.Y H:i" }})
+        </p>
+        {% if latest_news.image %}
+        <figure>
+            <img src="{{ latest_news.image.url }}" alt="{{ latest_news.title }}" width="400" loading="lazy">
+            <figcaption>{{ latest_news.title }}</figcaption>
+        </figure>
+        {% endif %}
+        <p>{{ latest_news.short_description }}</p>
+        <p><a href="{% url 'news_list' %}">Читать далее →</a></p>
+    </article>
+    {% else %}
+    <p>Новостей пока нет.</p>
+    {% endif %}
+</section>
+
+<hr>
+
+<section aria-labelledby="partners-heading">
+    <h2 id="partners-heading">Наши партнёры</h2>
+
+    {% if partners %}
+    <div class="partner-grid">
+        {% for partner in partners %}
+        <div class="partner-card">
+            {% if partner.url %}
+                <a href="{{ partner.url }}" target="_blank" rel="noopener">
+            {% endif %}
+
+            {% if partner.logo %}
+                <img src="{{ partner.logo.url }}" alt="Логотип {{ partner.name }}" loading="lazy">
+            {% endif %}
+
+            <span class="partner-card__name">{{ partner.name }}</span>
+
+            {% if partner.url %}
+                </a>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p>Партнёры временно отсутствуют.</p>
+    {% endif %}
+</section>
+{% endblock %}
+
+{% block extra_body %}
+
+<div class="preloader" aria-hidden="true">
+    <span class="preloader__dot" style="--i: 0;"></span>
+    <span class="preloader__dot" style="--i: 1;"></span>
+    <span class="preloader__dot" style="--i: 2;"></span>
+    <span class="preloader__dot" style="--i: 3;"></span>
+    <span class="preloader__dot" style="--i: 4;"></span>
+    <span class="preloader__dot" style="--i: 5;"></span>
+    <span class="preloader__dot" style="--i: 6;"></span>
+    <span class="preloader__dot" style="--i: 7;"></span>
+    <span class="preloader__dot" style="--i: 8;"></span>
+    <span class="preloader__dot" style="--i: 9;"></span>
+    <span class="preloader__dot" style="--i: 10;"></span>
+    <span class="preloader__dot" style="--i: 11;"></span>
+    <span class="preloader__dot" style="--i: 12;"></span>
+    <span class="preloader__dot" style="--i: 13;"></span>
+    <span class="preloader__dot" style="--i: 14;"></span>
+    <span class="preloader__dot" style="--i: 15;"></span>
+</div>
+{% endblock %}

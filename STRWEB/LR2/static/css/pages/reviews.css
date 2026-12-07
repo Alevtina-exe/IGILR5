@@ -1,0 +1,753 @@
+main > h2 {
+    text-align: center;
+    display: block;
+    margin: 0 auto var(--spacing-lg);
+    max-width: 100%;
+    letter-spacing: 3px;
+}
+
+main > p {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto var(--spacing-lg);
+    font-size: 1rem;
+    color: var(--color-text-muted);
+    font-style: italic;
+    text-indent: 0;
+}
+
+
+/* messages */
+main > section[aria-label="Сообщения"] {
+    max-width: 800px;
+    margin: var(--spacing-md) auto;
+    padding: var(--spacing-md) var(--spacing-lg);
+    background: linear-gradient(135deg, rgba(230, 180, 34, 0.15) 0%, rgba(230, 180, 34, 0.03) 100%);
+    border: 1px solid rgba(230, 180, 34, 0.3);
+    border-left: 4px solid var(--color-primary);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+
+    font: message-box;
+    color: var(--color-primary-light);
+}
+
+main > section[aria-label="Сообщения"] ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+main > section[aria-label="Сообщения"] li {
+    font: message-box;
+    color: var(--color-primary-light);
+    padding-left: 24px;
+    position: relative;
+    margin-bottom: 6px;
+}
+
+main > section[aria-label="Сообщения"] li::before {
+    content: "ℹ";
+    position: absolute;
+    left: 0;
+    color: var(--color-primary);
+    font-weight: 700;
+}
+
+
+/* review form */
+#review-form-section {
+    max-width: 800px;
+    margin: var(--spacing-lg) auto;
+    padding: var(--spacing-lg);
+    background: linear-gradient(135deg, rgba(15, 36, 71, 0.55) 0%, rgba(10, 26, 53, 0.85) 100%);
+    border: 2px solid rgba(230, 180, 34, 0.25);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+#review-form-section > h3 {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-variant: normal;
+    text-transform: none;
+    letter-spacing: 2px;
+    color: var(--color-primary-light);
+    text-align: center;
+    margin: 0 auto var(--spacing-lg);
+    padding-bottom: var(--spacing-sm);
+    border-bottom: 1px solid rgba(230, 180, 34, 0.4);
+    display: block;
+    width: fit-content;
+}
+
+#review-form-section > p {
+    text-align: center;
+    font-family: var(--font-main);
+    font-size: 0.95rem;
+    color: var(--color-text-muted);
+    margin-bottom: var(--spacing-md);
+    text-indent: 0;
+}
+
+#review-form-section > p a {
+    color: var(--color-primary);
+    font-weight: 600;
+    border-bottom: 1px dashed var(--color-primary);
+}
+
+#review-form-section > p a:hover {
+    color: #ffffff;
+    border-bottom-style: solid;
+}
+
+#review-form-section details {
+    margin: 0;
+    padding: 0;
+}
+
+#review-form-section details > summary {
+    list-style: none;
+    cursor: pointer;
+    user-select: none;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 12px 26px;
+    margin: 0 0 var(--spacing-md);
+
+    background: linear-gradient(135deg, rgba(255, 213, 79, 0.95) 0%, rgba(230, 180, 34, 0.95) 100%);
+    color: var(--color-bg-dark);
+    border: 1px solid rgba(230, 180, 34, 0.7);
+    border-radius: 30px;
+
+    font: caption;
+    font-family: var(--font-main);
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-size: 0.78rem;
+
+    box-shadow: 0 4px 15px rgba(230, 180, 34, 0.3);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#review-form-section details > summary::-webkit-details-marker {
+    display: none;
+}
+
+#review-form-section details > summary::marker {
+    content: none;
+}
+
+#review-form-section details > summary::after {
+    content: "↓";
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#review-form-section details[open] > summary::after {
+    transform: rotate(180deg);
+}
+
+#review-form-section details > summary:hover {
+    background: linear-gradient(135deg, #ffd54f 0%, #ff8c00 100%);
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255, 140, 0, 0.5);
+}
+
+#review-form-section details[open] > summary {
+    background: linear-gradient(135deg, rgba(230, 180, 34, 0.15) 0%, rgba(230, 180, 34, 0.05) 100%);
+    color: var(--color-primary-light);
+    border-color: var(--color-primary);
+    box-shadow: none;
+}
+
+#review-form-section fieldset {
+    border: 1px solid rgba(230, 180, 34, 0.25);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-lg);
+    margin-bottom: var(--spacing-md);
+    background: rgba(5, 14, 32, 0.5);
+}
+
+#review-form-section legend {
+    font: small-caption;
+    font-family: var(--font-heading);
+    font-size: 1.05rem;
+    font-weight: 600;
+    font-variant: small-caps;
+    letter-spacing: 2px;
+    color: var(--color-primary-light);
+    padding: 0 var(--spacing-sm);
+}
+
+#review-form-section label {
+    display: block;
+    margin-bottom: 8px;
+
+    font: caption;
+    font-family: var(--font-main);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+#review-form-section input[type="text"],
+#review-form-section input[type="email"],
+#review-form-section input[type="tel"],
+#review-form-section input[type="number"],
+#review-form-section input[type="search"],
+#review-form-section select,
+#review-form-section textarea {
+    font: menu;
+    font-family: var(--font-main);
+    font-size: 0.92rem;
+    font-weight: 400;
+
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid rgba(230, 180, 34, 0.3);
+    border-radius: var(--radius-sm);
+    color: var(--color-text);
+    background-color: rgba(5, 14, 32, 0.7);
+    box-sizing: border-box;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+
+#review-form-section input:focus,
+#review-form-section select:focus,
+#review-form-section textarea:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(230, 180, 34, 0.2);
+    background-color: rgba(5, 14, 32, 0.9);
+}
+
+#review-form-section input:hover:not(:focus),
+#review-form-section select:hover:not(:focus),
+#review-form-section textarea:hover:not(:focus) {
+    border-color: rgba(230, 180, 34, 0.6);
+    background-color: rgba(5, 14, 32, 0.8);
+}
+
+#review-form-section input:required,
+#review-form-section select:required,
+#review-form-section textarea:required {
+    border-left: 4px solid var(--color-primary);
+    background-image: linear-gradient(to right, rgba(230, 180, 34, 0.04), transparent 15%);
+}
+
+#review-form-section input:optional,
+#review-form-section select:optional,
+#review-form-section textarea:optional {
+    border-left: 4px solid rgba(138, 135, 148, 0.4);
+}
+
+#review-form-section input:valid:not(:placeholder-shown),
+#review-form-section textarea:valid:not(:placeholder-shown),
+#review-form-section select:valid {
+    border-right: 4px solid var(--color-success);
+}
+
+#review-form-section input:invalid:not(:placeholder-shown),
+#review-form-section textarea:invalid:not(:placeholder-shown) {
+    border-right: 4px solid var(--color-danger);
+    background-color: rgba(139, 30, 45, 0.08);
+}
+
+#review-form-section input:placeholder-shown,
+#review-form-section textarea:placeholder-shown {
+    font-style: italic;
+    color: var(--color-text-muted);
+    opacity: 0.8;
+}
+
+#review-form-section input:read-only,
+#review-form-section textarea:read-only {
+    background-color: rgba(5, 14, 32, 0.95);
+    color: var(--color-text-muted);
+    cursor: not-allowed;
+    border-style: dashed;
+}
+
+#review-form-section input:read-write,
+#review-form-section textarea:read-write {
+    background-color: rgba(5, 14, 32, 0.7);
+}
+
+#review-form-section input:disabled,
+#review-form-section select:disabled,
+#review-form-section textarea:disabled {
+    background-color: rgba(5, 14, 32, 0.95);
+    color: var(--color-text-muted);
+    cursor: not-allowed;
+    border-style: dashed;
+    opacity: 0.6;
+}
+
+#review-form-section input:enabled,
+#review-form-section select:enabled,
+#review-form-section textarea:enabled {
+    cursor: text;
+}
+
+#review-form-section input[type="checkbox"]:checked,
+#review-form-section input[type="radio"]:checked {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+#review-form-section input:in-range {
+    background-color: rgba(74, 157, 95, 0.08);
+}
+
+#review-form-section input:out-of-range {
+    background-color: rgba(139, 30, 45, 0.15);
+    border-color: var(--color-danger);
+}
+
+#review-form-section input:default {
+    outline: 1px solid rgba(230, 180, 34, 0.4);
+    outline-offset: 3px;
+}
+
+#review-form-section input:indeterminate {
+    background-color: var(--color-primary);
+}
+
+#review-form-section input:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px rgba(15, 36, 71, 0.9) inset;
+    -webkit-text-fill-color: var(--color-text);
+    border-color: var(--color-primary);
+}
+
+/* checkbox & radio */
+#review-form-section input[type="checkbox"],
+#review-form-section input[type="radio"] {
+    width: auto;
+    margin-right: var(--spacing-xs);
+    accent-color: var(--color-primary);
+    cursor: pointer;
+    transform: scale(1.2);
+    vertical-align: middle;
+}
+
+#review-form-section fieldset > p:has(input[type="checkbox"]) label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--color-text);
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: rgba(230, 180, 34, 0.05);
+    border-left: 3px solid var(--color-primary);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#review-form-section fieldset > p:has(input[type="checkbox"]) label:hover {
+    background: rgba(230, 180, 34, 0.1);
+}
+
+/* form-section buttons */
+#review-form-section button,
+#review-form-section input[type="submit"] {
+    font: caption;
+    font-family: var(--font-main);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+
+    padding: 13px 32px;
+    border: 1px solid rgba(230, 180, 34, 0.6);
+    border-radius: 30px;
+
+    background: linear-gradient(135deg, rgba(255, 213, 79, 0.95) 0%, rgba(230, 180, 34, 0.95) 100%);
+    color: var(--color-bg-dark);
+
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 15px rgba(230, 180, 34, 0.3);
+}
+
+#review-form-section button:hover,
+#review-form-section input[type="submit"]:hover {
+    background: linear-gradient(135deg, #ffd54f 0%, #ff8c00 100%);
+    color: #ffffff;
+    border-color: #ffd54f;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255, 140, 0, 0.5);
+}
+
+#review-form-section button:active,
+#review-form-section input[type="submit"]:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(230, 180, 34, 0.4);
+}
+
+#review-form-section button:focus-visible,
+#review-form-section input:focus-visible {
+    outline: 3px dashed var(--color-primary);
+    outline-offset: 3px;
+}
+
+#review-form-section button:disabled,
+#review-form-section input:disabled {
+    background: transparent;
+    border-color: var(--color-gray);
+    color: var(--color-gray);
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
+
+#review-form-section a button[type="button"] {
+    background: transparent;
+    color: var(--color-primary-light);
+    border-color: rgba(230, 180, 34, 0.5);
+    box-shadow: none;
+}
+
+#review-form-section a button[type="button"]:hover {
+    background: rgba(230, 180, 34, 0.15);
+    color: var(--color-primary-light);
+    border-color: var(--color-primary);
+    box-shadow: none;
+}
+
+#review-form-section span[role="alert"] {
+    font: status-bar;
+    font-family: var(--font-main);
+    font-size: 0.75rem;
+    color: var(--color-danger);
+    display: block;
+    margin-top: 4px;
+    letter-spacing: 0.5px;
+}
+
+#review-form-section p:has(span[role="alert"]) input,
+#review-form-section p:has(span[role="alert"]) textarea {
+    border-color: var(--color-danger);
+    background-color: rgba(139, 30, 45, 0.08);
+}
+
+
+/* my review */
+section[aria-labelledby="my-review-heading"] {
+    margin: var(--spacing-lg) auto;
+    max-width: 800px;
+}
+
+section[aria-labelledby="my-review-heading"] > h3 {
+    font-family: var(--font-heading);
+    font-size: 1.35rem;
+    font-variant: normal;
+    text-transform: none;
+    letter-spacing: 2px;
+    color: var(--color-primary-light);
+    text-align: center;
+    margin: 0 auto var(--spacing-md);
+    padding-bottom: var(--spacing-xs);
+    border-bottom: 1px solid rgba(230, 180, 34, 0.4);
+    display: block;
+    width: fit-content;
+}
+
+section[aria-labelledby="my-review-heading"] article {
+    background: linear-gradient(135deg, rgba(230, 180, 34, 0.1) 0%, rgba(15, 36, 71, 0.5) 100%);
+    border: 1px solid rgba(230, 180, 34, 0.4);
+    border-left: 4px solid var(--color-primary-light);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    padding: var(--spacing-lg);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+section[aria-labelledby="my-review-heading"] article > header p {
+    margin: 0 0 6px 0;
+    text-indent: 0;
+    text-align: left;
+}
+
+section[aria-labelledby="my-review-heading"] article > header strong {
+    color: var(--color-primary-light);
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+}
+
+section[aria-labelledby="my-review-heading"] article > p {
+    margin: 8px 0;
+    text-indent: 0;
+    text-align: left;
+    color: var(--color-text);
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+section[aria-labelledby="my-review-heading"] article time {
+    color: var(--color-primary);
+    font-weight: 500;
+    font-size: 0.8rem;
+}
+
+
+/* all reviews list */
+section[aria-labelledby="reviews-heading"] {
+    margin: var(--spacing-xl) 0;
+}
+
+section[aria-labelledby="reviews-heading"] > h3 {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-variant: normal;
+    text-transform: none;
+    letter-spacing: 2px;
+    color: var(--color-primary-light);
+    text-align: center;
+    margin: 0 auto var(--spacing-lg);
+    padding-bottom: var(--spacing-xs);
+    border-bottom: 1px solid rgba(230, 180, 34, 0.4);
+    display: block;
+    width: fit-content;
+}
+
+section[aria-labelledby="reviews-heading"] > ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 24px;
+    list-style: none;
+    padding: 0;
+    margin: var(--spacing-lg) 0;
+}
+
+section[aria-labelledby="reviews-heading"] > ul > li {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+section[aria-labelledby="reviews-heading"] > ul > li > hr {
+    display: none;
+}
+
+section[aria-labelledby="reviews-heading"] article {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: linear-gradient(180deg, rgba(15, 36, 71, 0.65) 0%, rgba(10, 26, 53, 0.9) 100%);
+    border: 1px solid rgba(230, 180, 34, 0.25);
+    border-top: 4px solid var(--color-primary);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-lg);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+}
+
+section[aria-labelledby="reviews-heading"] article:hover {
+    transform: translateY(-4px);
+    border-top-color: var(--color-primary-light);
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.5),
+        0 0 30px rgba(230, 180, 34, 0.15);
+}
+
+section[aria-labelledby="reviews-heading"] article::before {
+    content: "❝";
+    position: absolute;
+    top: 10px;
+    right: 16px;
+    font-family: var(--font-heading);
+    font-size: 2.6rem;
+    color: var(--color-primary);
+    opacity: 0.15;
+    line-height: 1;
+    pointer-events: none;
+}
+
+section[aria-labelledby="reviews-heading"] article > header {
+    background: transparent;
+    border: none;
+    padding: 0 0 var(--spacing-sm) 0;
+    margin: 0 0 var(--spacing-sm) 0;
+    border-bottom: 1px dashed rgba(230, 180, 34, 0.3);
+    position: static;
+    box-shadow: none;
+}
+
+section[aria-labelledby="reviews-heading"] article > header p {
+    margin: 0 0 4px 0;
+    text-indent: 0;
+    text-align: left;
+}
+
+section[aria-labelledby="reviews-heading"] article > header strong {
+    font-family: var(--font-heading);
+    font-size: 1.05rem;
+    color: var(--color-primary-light);
+    letter-spacing: 0.5px;
+}
+
+section[aria-labelledby="reviews-heading"] article > header small {
+    font-family: var(--font-main);
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    font-style: italic;
+    letter-spacing: 0.5px;
+}
+
+section[aria-labelledby="reviews-heading"] article > header time {
+    color: var(--color-primary);
+    font-weight: 500;
+    font-style: normal;
+}
+
+section[aria-labelledby="reviews-heading"] article > p {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 8px 0;
+    text-indent: 0;
+    text-align: left;
+    font-size: 0.9rem;
+    color: var(--color-text);
+}
+
+section[aria-labelledby="reviews-heading"] article > p strong {
+    color: var(--color-primary);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.78rem;
+    letter-spacing: 1.5px;
+}
+
+section[aria-labelledby="reviews-heading"] article > p span {
+    color: #ffd54f;
+    font-size: 1.1rem;
+    letter-spacing: 3px;
+    text-shadow: 0 1px 3px rgba(230, 180, 34, 0.4);
+}
+
+section[aria-labelledby="reviews-heading"] article > blockquote {
+    flex: 1 1 auto;
+    margin: 0;
+    padding: var(--spacing-md);
+    background: rgba(5, 14, 32, 0.5);
+    border-left: 3px solid var(--color-primary);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    font-family: var(--font-main);
+    font-size: 0.92rem;
+    font-style: italic;
+    line-height: 1.65;
+    color: var(--color-text);
+    position: relative;
+}
+
+section[aria-labelledby="reviews-heading"] article > blockquote::before,
+section[aria-labelledby="reviews-heading"] article > blockquote::after {
+    content: none !important;
+    display: none !important;
+}
+
+section[aria-labelledby="reviews-heading"] article > blockquote p {
+    margin: 0;
+    text-align: left;
+    text-indent: 0;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+    word-break: normal;
+    hyphens: none;
+}
+
+/* stats */
+section[aria-labelledby="stats-heading"] {
+    margin: var(--spacing-xl) 0;
+}
+
+section[aria-labelledby="stats-heading"] > h3 {
+    font-family: var(--font-heading);
+    font-size: 1.35rem;
+    font-variant: normal;
+    text-transform: none;
+    letter-spacing: 2px;
+    color: var(--color-primary-light);
+    text-align: center;
+    margin: 0 auto var(--spacing-md);
+    padding-bottom: var(--spacing-xs);
+    border-bottom: 1px solid rgba(230, 180, 34, 0.4);
+    display: block;
+    width: fit-content;
+}
+
+section[aria-labelledby="stats-heading"] table {
+    max-width: 900px;
+    margin: var(--spacing-md) auto;
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.4),
+        0 0 0 1px rgba(230, 180, 34, 0.15);
+}
+
+
+
+@media (max-width: 900px) {
+    section[aria-labelledby="reviews-heading"] > ul {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    #review-form-section {
+        padding: var(--spacing-md);
+    }
+
+    #review-form-section > h3 {
+        font-size: 1.2rem;
+    }
+}
+
+@media (max-width: 600px) {
+    main > h2 {
+        font-size: 1.4rem;
+        letter-spacing: 1.5px;
+    }
+
+    #review-form-section {
+        padding: var(--spacing-md);
+    }
+
+    #review-form-section fieldset {
+        padding: var(--spacing-md);
+    }
+
+    #review-form-section legend {
+        font-size: 0.95rem;
+    }
+
+    #review-form-section button,
+    #review-form-section input[type="submit"] {
+        width: 100%;
+        margin: var(--spacing-xs) 0;
+    }
+
+    #review-form-section details > summary {
+        width: 100%;
+    }
+
+    section[aria-labelledby="stats-heading"] table {
+        font-size: 0.78rem;
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}

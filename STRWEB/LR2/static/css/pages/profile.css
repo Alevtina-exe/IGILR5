@@ -1,0 +1,569 @@
+main > h2 {
+    text-align: center;
+    display: block;
+    margin: 0 auto var(--spacing-lg);
+    max-width: 100%;
+    letter-spacing: 3px;
+}
+
+main > h2 strong {
+    color: var(--color-primary-light);
+    font-family: var(--font-heading);
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+
+main > section > h3 {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    font-variant: normal;
+    text-transform: none;
+    letter-spacing: 2px;
+    color: var(--color-primary-light);
+    margin: 0 auto var(--spacing-md);
+    padding-bottom: var(--spacing-xs);
+    border-bottom: 1px solid rgba(230, 180, 34, 0.4);
+    display: block;
+    width: fit-content;
+    text-align: center;
+}
+
+
+/* roles */
+main > section[aria-labelledby="role-heading"] {
+    max-width: 800px;
+    margin: var(--spacing-lg) auto;
+    padding: var(--spacing-md) var(--spacing-lg);
+    background: linear-gradient(135deg, rgba(230, 180, 34, 0.1), rgba(15, 36, 71, 0.05));
+    border: 1px solid rgba(230, 180, 34, 0.3);
+    border-left: 4px solid var(--color-primary);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    position: relative;
+}
+
+main > section[aria-labelledby="role-heading"]::before {
+    content: "👤";
+    position: absolute;
+    top: -18px;
+    left: 20px;
+    background: var(--color-bg-alt);
+    padding: 0 var(--spacing-sm);
+    font-size: 1.4rem;
+    line-height: 1;
+}
+
+main > section[aria-labelledby="role-heading"] h3 {
+    display: none;
+}
+
+main > section[aria-labelledby="role-heading"] p {
+    font-family: var(--font-main);
+    font-size: 0.92rem;
+    color: var(--color-text);
+    text-indent: 0;
+    text-align: center;
+    margin: 0;
+}
+
+main > section[aria-labelledby="role-heading"] p strong {
+    color: var(--color-primary-light);
+    font-weight: 700;
+    margin-right: 4px;
+}
+
+
+/* tables */
+main > section table {
+    width: 100%;
+    max-width: 100%;
+    border-collapse: collapse;
+    margin: var(--spacing-md) 0;
+    font-size: 0.88rem;
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.4),
+        0 0 0 1px rgba(230, 180, 34, 0.15);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    table-layout: auto;
+    word-wrap: break-word;
+}
+
+main > section table caption {
+    caption-side: top;
+    padding: var(--spacing-sm) 0 var(--spacing-md);
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--color-primary-light);
+    text-align: center;
+    letter-spacing: 1.5px;
+    text-transform: none;
+}
+
+main > section table thead th {
+    background: linear-gradient(135deg, rgba(15, 36, 71, 0.9) 0%, rgba(5, 14, 32, 1) 100%);
+    color: var(--color-primary-light);
+    font-family: var(--font-main);
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-align: center;
+    padding: 12px 14px;
+    border: none;
+    border-bottom: 2px solid var(--color-primary);
+    word-wrap: break-word;
+}
+
+main > section table tbody td {
+    padding: 12px 14px;
+    border: none;
+    border-bottom: 1px solid rgba(230, 180, 34, 0.1);
+    color: var(--color-text);
+    vertical-align: middle;
+    text-align: left;
+    word-wrap: break-word;
+    word-break: break-word;
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+main > section table tbody tr:nth-child(even) td {
+    background: rgba(230, 180, 34, 0.04);
+}
+
+main > section table tbody tr:hover td {
+    background: rgba(230, 180, 34, 0.1);
+    transition: background 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+main > section table tbody td:first-child {
+    text-align: center;
+    font-weight: 700;
+    color: var(--color-primary-light);
+    width: 50px;
+}
+
+main > section table tbody td strong {
+    color: var(--color-primary-light);
+    font-weight: 700;
+}
+
+main > section table tbody td code {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--color-primary-light);
+    background: rgba(230, 180, 34, 0.15);
+    padding: 4px 10px;
+    border-radius: var(--radius-sm);
+    letter-spacing: 1.5px;
+    border: 1px dashed rgba(230, 180, 34, 0.4);
+    display: inline-block;
+}
+
+main > section table tbody td a {
+    color: var(--color-primary);
+    font-weight: 600;
+    border-bottom: 1px dashed var(--color-primary);
+    text-decoration: none;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+main > section table tbody td a:hover {
+    color: #ffffff;
+    border-bottom-style: solid;
+}
+
+main > section table tfoot td {
+    padding: 12px 14px;
+    background: rgba(5, 14, 32, 0.7);
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--color-primary-light);
+    text-align: center;
+    border: none;
+    border-top: 2px solid var(--color-primary);
+}
+
+main > section table tbody td strong:only-child {
+    color: #7fb387;
+}
+
+main > section table tbody td em {
+    color: var(--color-text-muted);
+    font-style: italic;
+    font-size: 0.82rem;
+}
+
+
+/* calendar */
+main > aside[aria-labelledby="calendar-heading"] {
+    max-width: 700px;
+    margin: var(--spacing-lg) auto;
+    padding: var(--spacing-lg);
+    background: linear-gradient(135deg, #050e20 0%, #0a1a35 100%);
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(230, 180, 34, 0.3);
+    border-left: 5px solid var(--color-primary);
+    box-shadow:
+        inset 0 0 30px rgba(0, 0, 0, 0.5),
+        0 12px 30px rgba(0, 0, 0, 0.4);
+    position: relative;
+    overflow: hidden;
+}
+
+main > aside[aria-labelledby="calendar-heading"]::before {
+    content: "📅";
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    font-size: 1.6rem;
+    opacity: 0.4;
+}
+
+main > aside[aria-labelledby="calendar-heading"] h3 {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-variant: normal;
+    text-transform: none;
+    letter-spacing: 2px;
+    color: var(--color-primary-light);
+    margin-bottom: var(--spacing-sm);
+    font-weight: 600;
+    text-align: left;
+    display: block;
+    width: auto;
+    border: none;
+    padding: 0;
+}
+
+main > aside[aria-labelledby="calendar-heading"] p {
+    font-family: var(--font-main);
+    font-size: 0.85rem;
+    color: rgba(255, 213, 79, 0.8);
+    margin-bottom: var(--spacing-md);
+    text-indent: 0;
+    text-align: left;
+}
+
+main > aside[aria-labelledby="calendar-heading"] p strong {
+    color: var(--color-primary-light);
+    font-weight: 700;
+}
+
+main > aside[aria-labelledby="calendar-heading"] pre {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: #ffd54f;
+    background: transparent;
+    padding: 0;
+    margin: 0;
+    white-space: pre;
+    overflow-x: auto;
+    text-shadow: 0 0 6px rgba(255, 213, 79, 0.3);
+    border: none;
+    letter-spacing: 0.5px;
+    text-align: left;
+}
+
+
+/* chart */
+main > section[aria-labelledby="chart-heading"] {
+    max-width: 900px;
+    margin: var(--spacing-lg) auto;
+    padding: var(--spacing-lg);
+    background: linear-gradient(180deg, rgba(15, 36, 71, 0.5) 0%, rgba(10, 26, 53, 0.85) 100%);
+    border: 1px solid rgba(230, 180, 34, 0.25);
+    border-top: 4px solid var(--color-primary);
+    border-radius: var(--radius-md);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+main > section[aria-labelledby="chart-heading"] h3 {
+    text-align: center;
+    display: block;
+    margin: 0 auto var(--spacing-lg);
+    padding-bottom: var(--spacing-xs);
+    border-bottom: 1px solid rgba(230, 180, 34, 0.4);
+    max-width: 500px;
+}
+
+main > section[aria-labelledby="chart-heading"] figure {
+    margin: 0;
+    text-align: center;
+    padding: var(--spacing-md);
+    background: rgba(5, 14, 32, 0.5);
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(230, 180, 34, 0.15);
+}
+
+main > section[aria-labelledby="chart-heading"] figure img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    border-radius: var(--radius-sm);
+}
+
+main > section[aria-labelledby="chart-heading"] figcaption {
+    margin-top: var(--spacing-md);
+    font-family: var(--font-heading);
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    letter-spacing: 0.5px;
+}
+
+
+/* quick actions */
+main > section[aria-labelledby="quick-actions-heading"] {
+    max-width: 900px;
+    margin: var(--spacing-lg) auto;
+    padding: var(--spacing-lg);
+    background: linear-gradient(135deg, rgba(15, 36, 71, 0.5) 0%, rgba(10, 26, 53, 0.85) 100%);
+    border: 2px solid rgba(230, 180, 34, 0.25);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+    position: relative;
+}
+
+main > section[aria-labelledby="quick-actions-heading"]::before {
+    content: "⚡";
+    position: absolute;
+    top: -18px;
+    left: 24px;
+    background: var(--color-bg-alt);
+    padding: 0 var(--spacing-sm);
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+main > section[aria-labelledby="quick-actions-heading"] h3 {
+    text-align: center;
+    display: block;
+    margin: 0 auto var(--spacing-md);
+    padding-bottom: var(--spacing-xs);
+    border-bottom: 1px solid rgba(230, 180, 34, 0.4);
+    max-width: 400px;
+}
+
+main > section[aria-labelledby="quick-actions-heading"] ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: var(--spacing-md);
+}
+
+main > section[aria-labelledby="quick-actions-heading"] li {
+    margin: 0;
+}
+
+main > section[aria-labelledby="quick-actions-heading"] li a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 20px;
+    background: linear-gradient(135deg, rgba(255, 213, 79, 0.95) 0%, rgba(230, 180, 34, 0.95) 100%);
+    color: var(--color-bg-dark) !important;
+    border: 1px solid rgba(230, 180, 34, 0.7);
+    border-radius: 30px;
+    font-family: var(--font-main);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-decoration: none;
+    text-align: center;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 15px rgba(230, 180, 34, 0.3);
+    min-height: 56px;
+}
+
+main > section[aria-labelledby="quick-actions-heading"] li a:hover {
+    background: linear-gradient(135deg, #ffd54f 0%, #ff8c00 100%);
+    color: #ffffff !important;
+    border-color: #ffd54f;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255, 140, 0, 0.5);
+}
+
+main > section[aria-labelledby="quick-actions-heading"] li a[href^="http"]::after {
+    content: none;
+}
+
+
+/* refs */
+main > section p a {
+    color: var(--color-primary);
+    font-weight: 600;
+    border-bottom: 1px dashed var(--color-primary);
+    text-decoration: none;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+main > section p a:hover {
+    color: #ffffff;
+    border-bottom-style: solid;
+}
+
+main > section > p {
+    text-indent: 0;
+    text-align: center;
+    margin: var(--spacing-md) 0;
+    color: var(--color-text);
+}
+
+
+
+@media (max-width: 900px) {
+    main > h2 {
+        font-size: 1.5rem;
+        letter-spacing: 2px;
+    }
+
+    main > section > h3 {
+        font-size: 1.2rem;
+    }
+
+    main > section table {
+        font-size: 0.82rem;
+    }
+
+    main > section[aria-labelledby="quick-actions-heading"] ul {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    main > h2 {
+        font-size: 1.2rem;
+        letter-spacing: 1.5px;
+    }
+
+    main > section > h3 {
+        font-size: 1rem;
+    }
+
+    main > section table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+        font-size: 0.78rem;
+        min-width: 640px;
+    }
+
+    main > section[aria-labelledby="quick-actions-heading"] ul {
+        grid-template-columns: 1fr;
+    }
+
+    main > aside[aria-labelledby="calendar-heading"] {
+        padding: var(--spacing-md);
+    }
+
+    main > aside[aria-labelledby="calendar-heading"] pre {
+        font-size: 0.7rem;
+    }
+}
+
+
+/* support */
+aside[aria-labelledby="support-heading"] {
+    max-width: 700px;
+    margin: var(--spacing-xl) auto;
+    padding: var(--spacing-lg);
+    background: linear-gradient(135deg, rgba(230, 180, 34, 0.08) 0%, rgba(15, 36, 71, 0.05) 100%);
+    border: 2px solid rgba(230, 180, 34, 0.3);
+    border-radius: var(--radius-lg);
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+}
+
+aside[aria-labelledby="support-heading"]::before {
+    content: "💬";
+    display: block;
+    font-size: 2.5rem;
+    margin-bottom: var(--spacing-sm);
+    line-height: 1;
+}
+
+aside[aria-labelledby="support-heading"] h3 {
+    font-family: var(--font-heading);
+    font-size: 1.35rem;
+    color: var(--color-primary-light);
+    margin-bottom: var(--spacing-md);
+    border: none;
+    padding: 0;
+    text-align: center;
+    display: block;
+    width: 100%;
+    letter-spacing: 1.5px;
+}
+
+aside[aria-labelledby="support-heading"] address {
+    display: inline-block;
+    font-style: normal;
+    text-align: left;
+    background: rgba(5, 14, 32, 0.5);
+    padding: var(--spacing-md) var(--spacing-lg);
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(230, 180, 34, 0.2);
+    margin: var(--spacing-md) auto;
+}
+
+aside[aria-labelledby="support-heading"] address p {
+    margin: var(--spacing-xs) 0;
+    font-size: 0.9rem;
+    text-align: left;
+    text-indent: 0;
+    color: var(--color-text);
+}
+
+aside[aria-labelledby="support-heading"] address a {
+    color: var(--color-primary-light);
+    font-weight: 600;
+    border-bottom: 1px dashed var(--color-primary);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+aside[aria-labelledby="support-heading"] address a:hover {
+    color: #ffffff;
+    border-bottom-style: solid;
+}
+
+aside[aria-labelledby="support-heading"] > p {
+    margin-top: var(--spacing-md);
+    text-align: center;
+    text-indent: 0;
+}
+
+aside[aria-labelledby="support-heading"] > p a {
+    display: inline-block;
+    padding: 12px 28px;
+    background: linear-gradient(135deg, rgba(255, 213, 79, 0.95) 0%, rgba(230, 180, 34, 0.95) 100%);
+    color: var(--color-bg-dark);
+    border: 1px solid rgba(230, 180, 34, 0.6);
+    border-radius: 30px;
+    font-family: var(--font-main);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    box-shadow: 0 4px 15px rgba(230, 180, 34, 0.3);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+aside[aria-labelledby="support-heading"] > p a:hover {
+    background: linear-gradient(135deg, #ffd54f 0%, #ff8c00 100%);
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255, 140, 0, 0.5);
+}

@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block meta_description %}Новости кинотеатра Grand Cinema — премьеры, акции, события и анонсы.{% endblock %}
+{% block meta_keywords %}новости кино, премьеры, Grand Cinema, акции кинотеатра{% endblock %}
+
+{% block og_meta %}
+    <meta property="og:title" content="Новости — Grand Cinema">
+    <meta property="og:description" content="Свежие новости кинотеатра: премьеры, акции, события.">
+    <meta property="og:type" content="website">
+{% endblock %}
+
+{% block title %}Новости — Grand Cinema{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/articles.css' %}">{% endblock %}
+
+{% block breadcrumbs %}
+<nav aria-label="Навигационная цепочка">
+    <ol>
+        <li><a href="{% url 'index' %}">Главная</a></li>
+        <li aria-current="page">Новости</li>
+    </ol>
+</nav>
+{% endblock %}
+
+{% block content %}
+<h2>Новости кинотеатра</h2>
+
+{% if user.is_authenticated and user.is_superuser or user.employee_contact %}
+<p>
+    <a href="{% url 'news_create' %}">
+        <button type="button">+ Добавить новость</button>
+    </a>
+</p>
+{% endif %}
+
+{% if news %}
+<section aria-labelledby="news-heading">
+    <h3 id="news-heading" hidden>Список новостей</h3>
+
+    <ul>
+        {% for article in news %}
+        <li>
+            <article>
+                <header>
+                    <h4>{{ article.title }}</h4>
+                    <p>
+                        <time datetime="{{ article.created_at_utc|date:'Y-m-d\TH:i' }}">
+                            {{ article.created_at_local|date:"d.m.Y H:i" }}
+                        </time>
+                        {% if article.updated_at_utc %}
+                            <br>
+                            <small>
+                                Изменено:
+                                <time datetime="{{ article.updated_at_utc|date:'Y-m-d\TH:i' }}">
+                                    {{ article.updated_at_local|date:"d.m.Y H:i" }}
+                                </time>
+                            </small>
+                        {% endif %}
+                    </p>
+                </header>
+
+                {% if article.image %}
+                <figure>
+                    <img src="{{ article.image.url }}"
+                         alt="Изображение к новости «{{ article.title }}»"
+                         width="300" loading="lazy">
+                    <figcaption>{{ article.title }}</figcaption>
+                </figure>
+                {% else %}
+                <figure>
+                    <img src="{% static 'images/news.png' %}"
+                         alt="Новость кинотеатра" width="300" loading="lazy">
+                    <figcaption>Новость кинотеатра Grand Cinema</figcaption>
+                </figure>
+                {% endif %}
+
+                <p>{{ article.short_description }}</p>
+
+                <details>
+                    <summary>Читать далее</summary>
+                    <div>{{ article.content|linebreaks }}</div>
+                </details>
+
+                {% if user.is_authenticated and user.is_superuser or user.employee_contact %}
+                <footer>
+                    <a href="{% url 'news_update' article.id %}">Редактировать</a>
+                    <a href="{% url 'news_delete' article.id %}">Удалить</a>
+                </footer>
+                {% endif %}
+            </article>
+        </li>
+        {% endfor %}
+    </ul>
+</section>
+{% else %}
+<p>Новостей пока нет. Заходите позже!</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,535 @@
+main > h2 {
+    text-align: center;
+    display: block;
+    margin: 0 auto var(--spacing-lg);
+    max-width: 100%;
+    letter-spacing: 3px;
+}
+
+/* contacts section */
+#section-contacts {
+    position: relative;
+    margin: var(--spacing-lg) 0;
+    padding: var(--spacing-lg) var(--spacing-xl);
+    background: linear-gradient(135deg, rgba(15, 36, 71, 0.5) 0%, rgba(10, 26, 53, 0.8) 100%);
+    border: 1px solid rgba(230, 180, 34, 0.25);
+    border-left: 4px solid var(--color-primary);
+    border-radius: var(--radius-md);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+#section-contacts::before {
+    content: "📞";
+    position: absolute;
+    top: -18px;
+    left: 24px;
+    background: var(--color-bg-alt);
+    padding: 0 var(--spacing-sm);
+    font-size: 1.6rem;
+    line-height: 1;
+}
+
+#section-contacts h3 {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-variant: normal;
+    text-transform: none;
+    letter-spacing: 2px;
+    color: var(--color-primary-light);
+    margin: 0 auto var(--spacing-lg);
+    padding-bottom: var(--spacing-xs);
+    border-bottom: 1px solid rgba(230, 180, 34, 0.4);
+    display: block;
+    width: fit-content;
+    text-align: center;
+}
+
+#section-contacts address {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--spacing-md);
+    font-style: normal;
+    background: rgba(5, 14, 32, 0.5);
+    padding: var(--spacing-md) var(--spacing-lg);
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(230, 180, 34, 0.15);
+    margin: var(--spacing-md) 0;
+}
+
+#section-contacts address p {
+    margin: 0;
+    font-size: 0.95rem;
+    text-align: left;
+    text-indent: 0;
+    color: var(--color-text);
+}
+
+#section-contacts address p strong {
+    color: var(--color-primary-light);
+    font-weight: 600;
+    display: inline-block;
+    margin-right: 4px;
+}
+
+#section-contacts address a {
+    color: var(--color-primary);
+    font-weight: 600;
+    border-bottom: 1px dashed var(--color-primary);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#section-contacts address a:hover {
+    color: #ffffff;
+    border-bottom-style: solid;
+}
+
+#section-contacts > p {
+    font-size: 0.95rem;
+    color: var(--color-text-muted);
+    font-style: italic;
+    text-align: center;
+    margin-top: var(--spacing-md);
+    text-indent: 0;
+}
+
+
+/* map */
+#section-map {
+    margin: var(--spacing-lg) 0;
+}
+
+#section-map h3 {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-variant: normal;
+    text-transform: none;
+    letter-spacing: 2px;
+    color: var(--color-primary-light);
+    margin: 0 auto var(--spacing-lg);
+    padding-bottom: var(--spacing-xs);
+    border-bottom: 1px solid rgba(230, 180, 34, 0.4);
+    display: block;
+    width: fit-content;
+    text-align: center;
+}
+
+#section-map figure {
+    margin: 0 auto;
+    max-width: 900px;
+    text-align: center;
+    padding: 16px;
+    background: linear-gradient(135deg, rgba(15, 36, 71, 0.5) 0%, rgba(10, 26, 53, 0.85) 100%);
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(230, 180, 34, 0.3);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+
+#section-map iframe {
+    width: 100%;
+    max-width: 100%;
+    height: 450px;
+    border: none;
+    border-radius: var(--radius-md);
+    display: block;
+}
+
+#section-map figcaption {
+    margin-top: var(--spacing-md);
+    font-family: var(--font-heading);
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    letter-spacing: 0.5px;
+}
+
+#section-map > p {
+    text-align: center;
+    margin-top: var(--spacing-md);
+}
+
+#section-map > p a {
+    display: inline-block;
+    padding: 10px 24px;
+    background: linear-gradient(135deg, rgba(255, 213, 79, 0.95) 0%, rgba(230, 180, 34, 0.95) 100%);
+    color: var(--color-bg-dark);
+    border: 1px solid rgba(230, 180, 34, 0.6);
+    border-radius: 30px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 16px rgba(230, 180, 34, 0.3);
+}
+
+#section-map > p a:hover {
+    background: linear-gradient(135deg, #ffd54f 0%, #ff8c00 100%);
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255, 140, 0, 0.5);
+}
+
+#section-map > p a[href^="http"]::after {
+    content: none;
+}
+
+
+/* staff */
+#section-staff {
+    margin: var(--spacing-xl) 0;
+}
+
+#section-staff h3 {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-variant: normal;
+    text-transform: none;
+    letter-spacing: 2px;
+    color: var(--color-primary-light);
+    margin: 0 auto var(--spacing-lg);
+    padding-bottom: var(--spacing-xs);
+    border-bottom: 1px solid rgba(230, 180, 34, 0.4);
+    display: block;
+    width: fit-content;
+    text-align: center;
+}
+
+.staff-flex {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: stretch;
+    gap: var(--spacing-lg);
+    margin: var(--spacing-lg) 0;
+}
+
+.staff-card {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: var(--spacing-md);
+
+    flex: 1 1 380px;
+    max-width: 480px;
+    min-width: 300px;
+
+    background: linear-gradient(180deg, rgba(15, 36, 71, 0.65) 0%, rgba(10, 26, 53, 0.9) 100%);
+    border: 1px solid rgba(230, 180, 34, 0.25);
+    border-top: 4px solid var(--color-primary);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-lg);
+
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.staff-card:hover {
+    transform: translateY(-6px);
+    border-top-color: var(--color-primary-light);
+    box-shadow:
+        0 16px 35px rgba(0, 0, 0, 0.55),
+        0 0 30px rgba(230, 180, 34, 0.2);
+}
+
+.staff-card::before {
+    content: "";
+    position: absolute;
+    top: -40px;
+    right: -40px;
+    width: 100px;
+    height: 100px;
+    background: radial-gradient(circle, rgba(230, 180, 34, 0.15), transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.staff-card__photo {
+    flex: 0 0 100px;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid var(--color-primary);
+    box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.4),
+        0 0 0 4px rgba(230, 180, 34, 0.1);
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    background-color: var(--color-bg-dark);
+    flex-shrink: 0;
+}
+
+.staff-card:hover .staff-card__photo {
+    border-color: var(--color-primary-light);
+    transform: scale(1.05);
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.5),
+        0 0 0 5px rgba(230, 180, 34, 0.2);
+}
+
+.staff-card__photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.staff-card__info {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.staff-card__name {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--color-primary-light);
+    margin: 0;
+    line-height: 1.3;
+    letter-spacing: 0.5px;
+}
+
+.staff-card__position {
+    font-family: var(--font-main);
+    font-size: 0.78rem;
+    font-weight: 600;
+    font-style: italic;
+    color: var(--color-primary);
+    margin: 0;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-indent: 0;
+    text-align: left;
+}
+
+.staff-card__desc {
+    font-family: var(--font-main);
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--color-text-muted);
+    margin: var(--spacing-xs) 0 var(--spacing-sm) 0;
+    text-align: left;
+    text-indent: 0;
+
+    max-height: 4.7em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+}
+
+.staff-card__contacts {
+    list-style: none;
+    padding: 0;
+    margin: auto 0 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    border-top: 1px dashed rgba(230, 180, 34, 0.3);
+    padding-top: var(--spacing-sm);
+}
+
+.staff-card__contacts li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    margin: 0;
+    line-height: 1.4;
+    overflow: hidden;
+    color: var(--color-text);
+}
+
+.staff-card__icon {
+    flex-shrink: 0;
+    font-size: 1rem;
+    line-height: 1;
+    filter: grayscale(0.2);
+}
+
+.staff-card__contacts a {
+    color: var(--color-primary-light);
+    font-weight: 500;
+    text-decoration: none;
+    border-bottom: 1px dashed transparent;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.staff-card__contacts a:hover {
+    color: #ffffff;
+    border-bottom-color: var(--color-primary-light);
+}
+
+.staff-card__contacts a[href^="mailto"]::before,
+.staff-card__contacts a[href^="tel"]::before {
+    content: none;
+}
+
+.staff-total {
+    text-align: center;
+    font-family: var(--font-main);
+    font-size: 0.88rem;
+    color: var(--color-text-muted);
+    padding: var(--spacing-md);
+    background: rgba(230, 180, 34, 0.06);
+    border: 1px solid rgba(230, 180, 34, 0.2);
+    border-radius: var(--radius-md);
+    max-width: 400px;
+    margin: var(--spacing-lg) auto 0;
+    text-indent: 0;
+    letter-spacing: 0.5px;
+}
+
+.staff-total strong {
+    color: var(--color-primary-light);
+    font-weight: 700;
+}
+
+
+/* schedule */
+#section-schedule {
+    margin: var(--spacing-lg) 0;
+}
+
+#section-schedule h3 {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-variant: normal;
+    text-transform: none;
+    letter-spacing: 2px;
+    color: var(--color-primary-light);
+    margin: 0 auto var(--spacing-lg);
+    padding-bottom: var(--spacing-xs);
+    border-bottom: 1px solid rgba(230, 180, 34, 0.4);
+    display: block;
+    width: fit-content;
+    text-align: center;
+}
+
+#section-schedule table {
+    max-width: 700px;
+    margin: var(--spacing-md) auto;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+#section-schedule caption {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-sm);
+    padding: var(--spacing-sm) 0;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-align: center;
+    caption-side: top;
+}
+
+
+
+@media (max-width: 900px) {
+    main > h2 {
+        font-size: 1.8rem;
+        letter-spacing: 2px;
+    }
+
+    #section-contacts,
+    #section-map,
+    #section-staff,
+    #section-schedule {
+        padding: var(--spacing-md);
+    }
+
+    .staff-flex {
+        gap: var(--spacing-md);
+    }
+
+    .staff-card {
+        flex: 1 1 100%;
+        max-width: 100%;
+    }
+
+    #section-map iframe {
+        height: 350px;
+    }
+}
+
+@media (max-width: 600px) {
+    main > h2 {
+        font-size: 1.4rem;
+        letter-spacing: 1.5px;
+    }
+
+    #section-contacts {
+        padding: var(--spacing-md);
+    }
+
+    #section-contacts::before {
+        font-size: 1.3rem;
+        left: 16px;
+    }
+
+    #section-contacts h3,
+    #section-map h3,
+    #section-staff h3,
+    #section-schedule h3 {
+        font-size: 1.15rem;
+        letter-spacing: 1.5px;
+    }
+
+    #section-contacts address {
+        padding: var(--spacing-md);
+        grid-template-columns: 1fr;
+    }
+
+    #section-map iframe {
+        height: 250px;
+    }
+
+    .staff-card {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: var(--spacing-md);
+    }
+
+    .staff-card__photo {
+        flex: 0 0 90px;
+        width: 90px;
+        height: 90px;
+    }
+
+    .staff-card__info {
+        text-align: center;
+        align-items: center;
+    }
+
+    .staff-card__name {
+        font-size: 1.05rem;
+    }
+
+    .staff-card__contacts {
+        width: 100%;
+        align-items: center;
+    }
+
+    .staff-card__contacts li {
+        justify-content: center;
+    }
+
+    .staff-card__desc {
+        text-align: center;
+    }
+
+    #section-schedule table {
+        font-size: 0.82rem;
+    }
+}

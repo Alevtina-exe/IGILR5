@@ -1,0 +1,31 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: cinema-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  server:
+    build: ./server
+    container_name: cinema-server
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    env_file:
+      - ./server/.env
+    environment:
+      MONGO_URI: mongodb://mongo:27017/cinema
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+volumes:
+  mongo_data:

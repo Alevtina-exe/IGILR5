@@ -1,0 +1,214 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block meta_description %}Промокоды и купоны кинотеатра Grand Cinema — действующие акции и архив предложений.{% endblock %}
+{% block meta_keywords %}промокоды, купоны, скидки, акции, кинотеатр, Grand Cinema{% endblock %}
+
+{% block og_meta %}
+    <meta property="og:title" content="Промокоды и купоны — Grand Cinema">
+    <meta property="og:description" content="Действующие промокоды и архивные акции кинотеатра.">
+    <meta property="og:type" content="website">
+{% endblock %}
+
+{% block title %}Промокоды и купоны — Grand Cinema{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/promocodes.css' %}">{% endblock %}
+
+{% block page_nav %}
+<nav aria-label="Навигация по разделам страницы">
+    <ul>
+        <li><a href="#active-promos">Действующие</a></li>
+        <li><a href="#archived-promos">Архив</a></li>
+        <li><a href="#how-to-use">Как использовать</a></li>
+    </ul>
+</nav>
+{% endblock %}
+
+{% block breadcrumbs %}
+<nav aria-label="Навигационная цепочка">
+    <ol>
+        <li><a href="{% url 'index' %}">Главная</a></li>
+        <li aria-current="page">Промокоды и купоны</li>
+    </ol>
+</nav>
+{% endblock %}
+
+{% block content %}
+<h2>Промокоды и купоны</h2>
+
+<p>
+    Используйте наши <mark>промокоды</mark> для получения скидок
+    на билеты и другие услуги кинотеатра.
+    <br>
+    Просто введите код в поле «Промокод» при оформлении заказа.
+</p>
+
+<hr>
+
+<section id="active-promos" aria-labelledby="active-promos-heading">
+    <h3 id="active-promos-heading">Действующие промокоды</h3>
+
+    {% if active_promos %}
+    <table border="1">
+        <caption>Список активных промокодов</caption>
+        <thead>
+            <tr>
+                <th id="ap-num" scope="col">№</th>
+                <th id="ap-code" scope="col">Промокод</th>
+                <th id="ap-desc" scope="col">Описание скидки</th>
+                <th id="ap-status" scope="col">Статус</th>
+                <th id="ap-date" scope="col">Добавлен</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for promo in active_promos %}
+            <tr>
+                <td headers="ap-num">{{ forloop.counter }}</td>
+                <td headers="ap-code"><code>{{ promo.code }}</code></td>
+                <td headers="ap-desc">{{ promo.description }}</td>
+                <td headers="ap-status"><strong>Активен</strong></td>
+                <td headers="ap-date">
+                    <time datetime="{{ promo.created_at_utc|date:'Y-m-d' }}">
+                        {{ promo.created_at_local|date:"d.m.Y" }}
+                    </time>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="5" headers="ap-code">
+                    Всего действующих: <strong>{{ active_promos|length }}</strong>
+                </td>
+            </tr>
+        </tfoot>
+    </table>
+
+    <section aria-labelledby="active-cards-heading">
+        <h4 id="active-cards-heading">Акции в карточках</h4>
+
+        <ul>
+            {% for promo in active_promos %}
+            <li>
+                <article>
+                    <header>
+                        <h5><code>{{ promo.code }}</code></h5>
+                    </header>
+                    <p>{{ promo.description }}</p>
+                    <footer>
+                        <p>
+                            <small>
+                                Действует с
+                                <time datetime="{{ promo.created_at_utc|date:'Y-m-d' }}">
+                                    {{ promo.created_at_local|date:"d.m.Y" }}
+                                </time>
+                            </small>
+                        </p>
+                    </footer>
+                </article>
+            </li>
+            {% endfor %}
+        </ul>
+    </section>
+    {% else %}
+    <p><em>Сейчас нет действующих промокодов. Заходите позже!</em></p>
+    {% endif %}
+</section>
+
+<hr>
+
+<section id="archived-promos" aria-labelledby="archived-promos-heading">
+    <h3 id="archived-promos-heading">Архив промокодов</h3>
+
+    {% if archived_promos %}
+    <table border="1">
+        <caption>Архивные (недействующие) промокоды</caption>
+        <thead>
+            <tr>
+                <th id="arp-num" scope="col">№</th>
+                <th id="arp-code" scope="col">Промокод</th>
+                <th id="arp-desc" scope="col">Описание</th>
+                <th id="arp-status" scope="col">Статус</th>
+                <th id="arp-date" scope="col">Дата</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for promo in archived_promos %}
+            <tr>
+                <td headers="arp-num">{{ forloop.counter }}</td>
+                <td headers="arp-code"><s><code>{{ promo.code }}</code></s></td>
+                <td headers="arp-desc">{{ promo.description }}</td>
+                <td headers="arp-status"><em>В архиве</em></td>
+                <td headers="arp-date">
+                    <time datetime="{{ promo.created_at_utc|date:'Y-m-d' }}">
+                        {{ promo.created_at_local|date:"d.m.Y" }}
+                    </time>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="5" headers="arp-code">
+                    Всего в архиве: <strong>{{ archived_promos|length }}</strong>
+                </td>
+            </tr>
+        </tfoot>
+    </table>
+    {% else %}
+    <p><em>Архив пуст.</em></p>
+    {% endif %}
+</section>
+
+<hr>
+
+<section id="how-to-use" aria-labelledby="how-to-use-heading">
+    <h3 id="how-to-use-heading">Как использовать промокод</h3>
+
+    <ol>
+        <li>Выберите фильм и сеанс на странице <a href="{% url 'movies_list' %}">Афиши</a>.</li>
+        <li>Добавьте билеты в <a href="{% url 'cart' %}">корзину</a>.</li>
+        <li>При оформлении заказа на странице <a href="{% url 'checkout' %}">оплаты</a> введите промокод.</li>
+        <li>Нажмите кнопку «Применить» — скидка отобразится в итоговой сумме.</li>
+        <li>Оплатите заказ и получите билеты в личном кабинете.</li>
+    </ol>
+
+    <aside aria-labelledby="terms-heading">
+        <h4 id="terms-heading">Условия использования</h4>
+        <ul>
+            <li>Каждый промокод можно использовать <strong>один раз</strong>.</li>
+            <li>Промокоды <mark>не суммируются</mark> с другими скидками.</li>
+            <li>Срок действия указан в описании промокода.</li>
+            <li>Кинотеатр вправе отменить акцию в любой момент.</li>
+        </ul>
+    </aside>
+</section>
+
+<hr>
+
+<aside aria-labelledby="promo-banner-heading">
+    <h3 id="promo-banner-heading">Реклама акций</h3>
+
+    <figure>
+        <img src="{% static 'promo-banner.jpg' %}"
+             alt="Баннер с акциями кинотеатра Grand Cinema"
+             width="720" loading="lazy">
+        <figcaption>Следите за новыми акциями на главной странице</figcaption>
+    </figure>
+
+    <p>
+        Хотите получать уведомления о новых промокодах?
+        <a href="{% url 'register' %}">Зарегистрируйтесь</a> на сайте.
+    </p>
+</aside>
+
+<hr>
+
+<blockquote>
+    <p>
+        «Экономия — это тоже искусство. И у нас оно работает на вас».
+    </p>
+    <footer>
+        <p>— Администрация кинотеатра <cite>Grand Cinema</cite></p>
+    </footer>
+</blockquote>
+{% endblock %}

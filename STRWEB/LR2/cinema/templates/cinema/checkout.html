@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block meta_description %}Оплата заказа — Grand Cinema. Введите платёжные данные для завершения покупки билетов.{% endblock %}
+{% block meta_keywords %}оплата, билеты, кинотеатр, Grand Cinema{% endblock %}
+
+{% block og_meta %}
+    <meta property="og:title" content="Оплата заказа — Grand Cinema">
+    <meta property="og:description" content="Безопасная оплата билетов в кинотеатр.">
+    <meta property="og:type" content="website">
+{% endblock %}
+
+{% block title %}Оплата — Grand Cinema{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/cart.css' %}">{% endblock %}
+
+{% block breadcrumbs %}
+<nav aria-label="Навигационная цепочка">
+    <ol>
+        <li><a href="{% url 'index' %}">Главная</a></li>
+        <li><a href="{% url 'cart' %}">Корзина</a></li>
+        <li aria-current="page">Оплата</li>
+    </ol>
+</nav>
+{% endblock %}
+
+{% block content %}
+<h2>Оплата заказа</h2>
+
+<section aria-labelledby="order-summary-heading">
+    <h3 id="order-summary-heading">Ваш заказ</h3>
+    <table border="1">
+        <caption>Состав заказа</caption>
+        <thead>
+            <tr>
+                <th id="co-movie" scope="col">Фильм</th>
+                <th id="co-hall" scope="col">Зал</th>
+                <th id="co-time" scope="col">Дата и время</th>
+                <th id="co-price" scope="col">Цена</th>
+                <th id="co-qty" scope="col">Кол-во</th>
+                <th id="co-sum" scope="col">Сумма</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td headers="co-movie">{{ item.showtime.movie.title_ru }}</td>
+                <td headers="co-hall">{{ item.showtime.hall.name }}</td>
+                <td headers="co-time">
+                    <time datetime="{{ item.showtime.start_time|date:'Y-m-d\TH:i' }}">
+                        {{ item.showtime.start_time|date:"d.m.Y H:i" }}
+                    </time>
+                </td>
+                <td headers="co-price">{{ item.showtime.ticket_price }} BYN</td>
+                <td headers="co-qty">{{ item.quantity }}</td>
+                <td headers="co-sum">{{ item.get_total }} BYN</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="5" headers="co-sum"><strong>Итого к оплате:</strong></td>
+                <td headers="co-sum"><strong>{{ total }} BYN</strong></td>
+            </tr>
+        </tfoot>
+    </table>
+</section>
+
+<hr>
+
+<section aria-labelledby="payment-heading">
+    <h3 id="payment-heading">Платёжные данные</h3>
+
+    <form action="{% url 'checkout' %}" method="post" novalidate>
+        {% csrf_token %}
+
+        <fieldset>
+            <legend>Способ оплаты</legend>
+            <p>
+                <label>
+                    <input type="radio" name="payment_method" value="card" checked required>
+                    Банковская карта
+                </label>
+            </p>
+            <p>
+                <label>
+                    <input type="radio" name="payment_method" value="cash">
+                    Наличные в кассе
+                </label>
+            </p>
+        </fieldset>
+
+        <fieldset>
+            <legend>Данные карты</legend>
+
+            <p>
+                <label for="card-number">Номер карты:</label>
+                <input type="text" id="card-number" name="card_number"
+                       placeholder="1234 5678 9012 3456"
+                       pattern="\d{4}\s?\d{4}\s?\d{4}\s?\d{4}"
+                       inputmode="numeric" autocomplete="cc-number" maxlength="19"
+                       title="Введите 16 цифр номера карты" required>
+            </p>
+
+            <p>
+                <label for="card-holder">Имя держателя карты:</label>
+                <input type="text" id="card-holder" name="card_holder"
+                       placeholder="IVAN IVANOV" pattern="[A-Za-z\s]+"
+                       autocomplete="cc-name" title="Только латинские буквы" required>
+            </p>
+
+            <p>
+                <label for="card-expiry">Срок действия (ММ/ГГ):</label>
+                <input type="text" id="card-expiry" name="card_expiry"
+                       placeholder="12/28" pattern="(0[1-9]|1[0-2])/\d{2}"
+                       maxlength="5" autocomplete="cc-exp" title="Формат: ММ/ГГ" required>
+            </p>
+
+            <p>
+                <label for="card-cvv">CVV-код:</label>
+                <input type="password" id="card-cvv" name="card_cvv"
+                       placeholder="123" pattern="\d{3}" maxlength="3"
+                       inputmode="numeric" autocomplete="cc-csc"
+                       title="Три цифры с обратной стороны карты" required>
+            </p>
+        </fieldset>
+
+        <fieldset>
+            <legend>Контактные данные</legend>
+
+            <p>
+                <label for="checkout-email">Email для чека:</label>
+                <input type="email" id="checkout-email" name="email"
+                       value="{{ user.email }}" autocomplete="email" required>
+            </p>
+
+            <p>
+                <label for="checkout-phone">Телефон:</label>
+                <input type="tel" id="checkout-phone" name="phone"
+                       placeholder="+375 (29) 123-45-67"
+                       pattern="\+375\s?\(\d{2}\)\s?\d{3}-\d{2}-\d{2}"
+                       autocomplete="tel" title="Формат: +375 (XX) XXX-XX-XX" required>
+            </p>
+        </fieldset>
+
+        <fieldset>
+            <legend>Дополнительно</legend>
+
+            <p>
+                <label>
+                    <input type="checkbox" name="agree_terms" required>
+                    Я согласен с <a href="{% url 'privacy_policy' %}">политикой конфиденциальности</a>
+                </label>
+            </p>
+
+            <p>
+                <label>
+                    <input type="checkbox" name="newsletter">
+                    Хочу получать новости и акции
+                </label>
+            </p>
+        </fieldset>
+
+        <p>
+            <button type="submit">💳 Оплатить {{ total }} BYN</button>
+        </p>
+
+        <p>
+            <a href="{% url 'cart' %}">← Вернуться в корзину</a>
+        </p>
+    </form>
+</section>
+{% endblock %}

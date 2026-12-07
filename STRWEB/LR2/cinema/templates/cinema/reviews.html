@@ -1,0 +1,269 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block meta_description %}Отзывы посетителей кинотеатра Grand Cinema — мнения, оценки и рекомендации.{% endblock %}
+{% block meta_keywords %}отзывы, кинотеатр, Grand Cinema, оценки, мнения{% endblock %}
+
+{% block og_meta %}
+    <meta property="og:title" content="Отзывы — Grand Cinema">
+    <meta property="og:description" content="Что говорят посетители о кинотеатре Grand Cinema.">
+    <meta property="og:type" content="website">
+{% endblock %}
+
+{% block title %}Отзывы — Grand Cinema{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/reviews.css' %}">{% endblock %}
+
+{% block page_nav %}
+<nav aria-label="Навигация по разделам страницы">
+    <ul>
+        <li><a href="#review-form-section">Добавить отзыв</a></li>
+        <li><a href="#reviews-list">Все отзывы</a></li>
+    </ul>
+</nav>
+{% endblock %}
+
+{% block breadcrumbs %}
+<nav aria-label="Навигационная цепочка">
+    <ol>
+        <li><a href="{% url 'index' %}">Главная</a></li>
+        <li aria-current="page">Отзывы</li>
+    </ol>
+</nav>
+{% endblock %}
+
+{% block content %}
+<h2>Отзывы посетителей кинотеатра</h2>
+
+{% if messages %}
+<section aria-label="Сообщения">
+    <ul>
+        {% for message in messages %}
+            <li>{{ message }}</li>
+        {% endfor %}
+    </ul>
+</section>
+{% endif %}
+
+<section id="review-form-section" aria-labelledby="review-form-heading">
+    <h3 id="review-form-heading">
+        {% if user_review %}Редактировать ваш отзыв{% else %}Оставить отзыв{% endif %}
+    </h3>
+
+    {% if not user.is_authenticated %}
+        <p>
+            Чтобы оставить отзыв, пожалуйста,
+            <a href="{% url 'login' %}?next={% url 'reviews' %}">войдите</a>
+            или <a href="{% url 'register' %}">зарегистрируйтесь</a>.
+        </p>
+        <p>
+            <a href="{% url 'login' %}?next={% url 'reviews' %}">
+                <button type="button">Войти и оставить отзыв</button>
+            </a>
+            <a href="{% url 'register' %}">
+                <button type="button">Зарегистрироваться</button>
+            </a>
+        </p>
+
+    {% elif not can_review %}
+        <!-- СОТРУДНИКИ/АДМИНЫ — НЕ МОГУТ ОСТАВЛЯТЬ ОТЗЫВЫ -->
+        <p><mark>Внимание!</mark> Сотрудники и администраторы не могут оставлять отзывы.</p>
+
+    {% else %}
+        <details {% if user_review %}open{% endif %}>
+            <summary>
+                {% if user_review %}Форма редактирования отзыва{% else %}Нажмите, чтобы раскрыть форму{% endif %}
+            </summary>
+
+            <form action="{% url 'reviews' %}" method="post" novalidate>
+                {% csrf_token %}
+
+                <fieldset>
+                    <legend>Ваш отзыв</legend>
+
+                    <p>
+                        <label>Оценка (от 1 до 5):</label>
+                        {{ form.rating }}
+                        {% if form.rating.errors %}
+                            <span role="alert">{{ form.rating.errors }}</span>
+                        {% endif %}
+                    </p>
+
+                    <p>
+                        <label>Текст отзыва:</label>
+                        {{ form.text }}
+                        {% if form.text.errors %}
+                            <span role="alert">{{ form.text.errors }}</span>
+                        {% endif %}
+                    </p>
+
+                    <p>
+                        <label for="review-extra">Дополнительный комментарий (необязательно):</label>
+                        <textarea id="review-extra" name="extra" rows="3" maxlength="500"
+                                  placeholder="Что ещё хотели бы отметить?"></textarea>
+                    </p>
+
+                    <p>
+                        <label>
+                            <input type="checkbox" name="recommend" checked>
+                            Рекомендую кинотеатр друзьям
+                        </label>
+                    </p>
+                </fieldset>
+
+                <p>
+                    <button type="submit">
+                        {% if user_review %}Сохранить изменения{% else %}Отправить{% endif %}
+                    </button>
+
+                    {% if user_review %}
+                        <a href="{% url 'review_delete' user_review.id %}"
+                           onclick="return confirm('Удалить отзыв?');">
+                            <button type="button">Удалить</button>
+                        </a>
+                    {% endif %}
+                </p>
+            </form>
+        </details>
+    {% endif %}
+</section>
+
+<hr>
+
+{% if user_review %}
+<section aria-labelledby="my-review-heading">
+    <h3 id="my-review-heading">Ваш отзыв</h3>
+
+    <article>
+        <header>
+            <p><strong>{{ user_review.user.username }}</strong> (Вы)</p>
+            <p>
+                <small>
+                    Опубликовано:
+                    <time datetime="{{ user_review.created_at_utc|date:'Y-m-d\TH:i' }}">
+                        {{ user_review.created_at_local|date:"d.m.Y H:i" }}
+                    </time>
+                    {% if user_review.updated_at_utc %}
+                        <br>
+                        Изменено:
+                        <time datetime="{{ user_review.updated_at_utc|date:'Y-m-d\TH:i' }}">
+                            {{ user_review.updated_at_local|date:"d.m.Y H:i" }}
+                        </time>
+                    {% endif %}
+                </small>
+            </p>
+        </header>
+
+        <p>
+            <strong>Оценка:</strong>
+            <span aria-label="Оценка {{ user_review.rating }} из 5">
+                {% if user_review.rating == 5 %}⭐⭐⭐⭐⭐
+                {% elif user_review.rating == 4 %}⭐⭐⭐⭐☆
+                {% elif user_review.rating == 3 %}⭐⭐⭐☆☆
+                {% elif user_review.rating == 2 %}⭐⭐☆☆☆
+                {% else %}⭐☆☆☆☆
+                {% endif %}
+                ({{ user_review.rating }} из 5)
+            </span>
+        </p>
+
+        <p>{{ user_review.text }}</p>
+    </article>
+</section>
+
+<hr>
+{% endif %}
+
+<section id="reviews-list" aria-labelledby="reviews-heading">
+    <h3 id="reviews-heading">Все отзывы посетителей</h3>
+
+    {% if reviews %}
+    <ul>
+        {% for review in reviews %}
+        <li>
+            <article>
+                <header>
+                    <p><strong>{{ review.user.username }}</strong></p>
+                    <p>
+                        <small>
+                            <time datetime="{{ review.created_at_utc|date:'Y-m-d\TH:i' }}">
+                                {{ review.created_at_local|date:"d.m.Y H:i" }}
+                            </time>
+                            {% if review.updated_at_utc %}
+                                <br>
+                                Изменено:
+                                <time datetime="{{ review.updated_at_utc|date:'Y-m-d\TH:i' }}">
+                                    {{ review.updated_at_local|date:"d.m.Y H:i" }}
+                                </time>
+                            {% endif %}
+                        </small>
+                    </p>
+                </header>
+
+                <p>
+                    <strong>Оценка:</strong>
+                    <span aria-label="Оценка {{ review.rating }} из 5">
+                        {% if review.rating == 5 %}⭐⭐⭐⭐⭐
+                        {% elif review.rating == 4 %}⭐⭐⭐⭐☆
+                        {% elif review.rating == 3 %}⭐⭐⭐☆☆
+                        {% elif review.rating == 2 %}⭐⭐☆☆☆
+                        {% else %}⭐☆☆☆☆
+                        {% endif %}
+                        ({{ review.rating }} из 5)
+                    </span>
+                </p>
+
+                <blockquote>
+                    <p>{{ review.text }}</p>
+                </blockquote>
+            </article>
+            <hr>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p>Отзывов пока нет. Будьте первым, кто поделится мнением!</p>
+    {% endif %}
+</section>
+
+<hr>
+
+{% if reviews %}
+<section aria-labelledby="stats-heading">
+    <h3 id="stats-heading">Сводка по отзывам</h3>
+
+    <table border="1">
+        <caption>Последние отзывы</caption>
+        <thead>
+            <tr>
+                <th id="r-user" scope="col">Пользователь</th>
+                <th id="r-rating" scope="col">Оценка</th>
+                <th id="r-date" scope="col">Дата</th>
+                <th id="r-excerpt" scope="col">Краткий текст</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for review in reviews|slice:":10" %}
+            <tr>
+                <td headers="r-user">{{ review.user.username }}</td>
+                <td headers="r-rating">{{ review.rating }} / 5</td>
+                <td headers="r-date">
+                    <time datetime="{{ review.created_at_utc|date:'Y-m-d' }}">
+                        {{ review.created_at_local|date:"d.m.Y" }}
+                    </time>
+                </td>
+                <td headers="r-excerpt">{{ review.text|truncatewords:10 }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="4">
+                    Показано: <strong>{{ reviews|slice:":10"|length }}</strong>
+                    из <strong>{{ reviews|length }}</strong>
+                </td>
+            </tr>
+        </tfoot>
+    </table>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block meta_description %}{{ action }} новость — Grand Cinema.{% endblock %}
+{% block meta_keywords %}новости, кинотеатр, Grand Cinema{% endblock %}
+{% block meta_extra %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+
+{% block title %}{{ action }} новость — Grand Cinema{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/articles.css' %}">{% endblock %}
+
+{% block breadcrumbs %}
+<nav aria-label="Навигационная цепочка">
+    <ol>
+        <li><a href="{% url 'index' %}">Главная</a></li>
+        <li><a href="{% url 'news_list' %}">Новости</a></li>
+        <li aria-current="page">{{ action }} новость</li>
+    </ol>
+</nav>
+{% endblock %}
+
+{% block content %}
+<h2>{{ action }} новость</h2>
+
+<form method="post" enctype="multipart/form-data" novalidate>
+    {% csrf_token %}
+
+    <fieldset>
+        <legend>Основная информация</legend>
+
+        <p>
+            <label for="news-title">Заголовок:</label>
+            <input type="text" id="news-title" name="title"
+                   value="{{ article.title|default:'' }}"
+                   minlength="5" maxlength="255"
+                   placeholder="Введите заголовок новости"
+                   title="От 5 до 255 символов" required>
+        </p>
+
+        <p>
+            <label for="news-short">Краткое описание (одно предложение):</label>
+            <textarea id="news-short" name="short_description" rows="2" maxlength="500"
+                      placeholder="Краткое описание для списка новостей"
+                      required>{{ article.short_description|default:'' }}</textarea>
+        </p>
+
+        <p>
+            <label for="news-content">Полный текст статьи:</label>
+            <textarea id="news-content" name="content" rows="10" minlength="20"
+                      placeholder="Полный текст новости"
+                      required>{{ article.content|default:'' }}</textarea>
+        </p>
+    </fieldset>
+
+    <fieldset>
+        <legend>Изображение</legend>
+
+        {% if article.image %}
+        <figure>
+            <img src="{{ article.image.url }}"
+                 alt="Текущее изображение новости «{{ article.title }}»"
+                 width="200" loading="lazy">
+            <figcaption>Текущее изображение (можно заменить)</figcaption>
+        </figure>
+        {% endif %}
+
+        <p>
+            <label for="news-image">Загрузить изображение:</label>
+            <input type="file" id="news-image" name="image"
+                   accept="image/png, image/jpeg, image/webp"
+                   title="Форматы: PNG, JPEG, WEBP">
+        </p>
+    </fieldset>
+
+    <p>
+        <button type="submit">{{ action }}</button>
+        <a href="{% url 'news_list' %}">Отмена</a>
+    </p>
+</form>
+{% endblock %}

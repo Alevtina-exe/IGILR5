@@ -1,0 +1,16 @@
+{
+  "name": "cinema",
+  "version": "1.0.0",
+  "description": "Кинотеатр «Гранд Синема» — ЛР4 (React + Node.js/Express + MongoDB)",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -k -n server,client -c blue,green \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "seed": "npm --prefix server run seed",
+    "build": "npm --prefix client run build",
+    "start": "npm --prefix server run start",
+    "install:all": "npm install && npm install --prefix server && npm install --prefix client"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

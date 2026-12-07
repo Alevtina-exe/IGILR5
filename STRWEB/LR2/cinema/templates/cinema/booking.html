@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block meta_description %}Бронирование билета на сеанс — кинотеатр Grand Cinema.{% endblock %}
+{% block meta_keywords %}бронирование, билет, Grand Cinema, кинотеатр, выбор места{% endblock %}
+{% block meta_extra %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+
+{% block title %}Бронирование билета — Grand Cinema{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/booking.css' %}">{% endblock %}
+
+{% block user_nav %}
+<nav aria-label="Навигация пользователя">
+    <ul>
+        <li>Привет, <strong>{{ user.username }}</strong></li>
+        <li><a href="{% url 'profile' %}">Личный кабинет</a></li>
+        <li><a href="{% url 'cart' %}">Корзина</a></li>
+        <li>
+            <form action="{% url 'logout' %}" method="post" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit">Выйти</button>
+            </form>
+        </li>
+    </ul>
+</nav>
+{% endblock %}
+
+{% block breadcrumbs %}
+<nav aria-label="Навигационная цепочка">
+    <ol>
+        <li><a href="{% url 'index' %}">Главная</a></li>
+        <li><a href="{% url 'movies_list' %}">Афиша</a></li>
+        <li><a href="{% url 'movie_detail' movie.id %}">{{ movie.title_ru }}</a></li>
+        <li aria-current="page">Бронирование</li>
+    </ol>
+</nav>
+{% endblock %}
+
+{% block content %}
+<article>
+    <header>
+        <h2>Бронирование билета</h2>
+    </header>
+
+    <section aria-labelledby="session-info-heading">
+        <h3 id="session-info-heading">Информация о сеансе</h3>
+
+        <table border="1">
+            <caption>Параметры выбранного сеанса</caption>
+            <tbody>
+                <tr>
+                    <th id="s-movie" scope="row">Фильм</th>
+                    <td headers="s-movie">{{ movie.title_ru }}</td>
+                </tr>
+                <tr>
+                    <th id="s-hall" scope="row">Зал</th>
+                    <td headers="s-hall">{{ hall.name }}</td>
+                </tr>
+                <tr>
+                    <th id="s-time" scope="row">Дата и время</th>
+                    <td headers="s-time">
+                        <time datetime="{{ showtime.start_time|date:'Y-m-d\TH:i' }}">
+                            {{ showtime.start_time|date:"d.m.Y H:i" }}
+                        </time>
+                    </td>
+                </tr>
+                <tr>
+                    <th id="s-price" scope="row">Цена билета</th>
+                    <td headers="s-price"><strong>{{ showtime.ticket_price }} BYN</strong></td>
+                </tr>
+                <tr>
+                    <th id="s-capacity" scope="row">Вместимость зала</th>
+                    <td headers="s-capacity">{{ hall.capacity }} мест</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <hr>
+
+    <section aria-labelledby="hall-heading">
+        <h3 id="hall-heading">Схема зала</h3>
+
+        <p>
+            <strong>ЭКРАН</strong>
+        </p>
+        <p>
+            Посмотрите на схему ниже и выберите ряд и место в форме.
+        </p>
+
+        {% for row in hall_structure %}
+        <p>
+            <span>Ряд {{ row.row_number }}:</span>
+            {% for seat in row.seats %}
+                {% if seat.is_booked %}
+                    <span title="Занято">[X] {{ seat.number }}</span>
+                {% else %}
+                    <span title="Свободно">[ ] {{ seat.number }}</span>
+                {% endif %}
+            {% endfor %}
+        </p>
+        {% endfor %}
+
+        <p>
+            <small>
+                Обозначения:
+                <strong>[X]</strong> — занято,
+                <strong>[ ]</strong> — свободно.
+            </small>
+        </p>
+    </section>
+
+    <hr>
+
+    <section aria-labelledby="form-heading">
+        <h3 id="form-heading">Выбор места</h3>
+
+        <form method="post" action="{% url 'book_ticket_action' showtime.id %}" novalidate>
+            {% csrf_token %}
+
+            <fieldset>
+                <legend>Укажите ряд и место</legend>
+
+                <p>
+                    <label for="selected_row">Ряд:</label>
+                    <input type="number" id="selected_row" name="row" min="1"
+                           max="{{ hall.rows_count }}" placeholder="1–{{ hall.rows_count }}" required>
+                </p>
+
+                <p>
+                    <label for="selected_seat">Место:</label>
+                    <input type="number" id="selected_seat" name="seat" min="1"
+                           max="{{ hall.seats_per_row }}" placeholder="1–{{ hall.seats_per_row }}" required>
+                </p>
+
+                <p>
+                    <button type="submit">Подтвердить бронирование</button>
+                    <a href="{% url 'movie_detail' movie.id %}">
+                        <button type="button">Отмена</button>
+                    </a>
+                </p>
+            </fieldset>
+        </form>
+    </section>
+</article>
+{% endblock %}

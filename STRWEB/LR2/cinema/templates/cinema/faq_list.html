@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block meta_description %}Словарь терминов и понятий кинотеатра Grand Cinema — часто задаваемые вопросы и развёрнутые ответы.{% endblock %}
+{% block meta_keywords %}FAQ, словарь терминов, вопросы, ответы, кинотеатр, Grand Cinema{% endblock %}
+
+{% block og_meta %}
+    <meta property="og:title" content="Словарь терминов и понятий — Grand Cinema">
+    <meta property="og:description" content="Ответы на часто задаваемые вопросы о кинотеатре.">
+    <meta property="og:type" content="website">
+{% endblock %}
+
+{% block title %}Словарь терминов — Grand Cinema{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/faq.css' %}">{% endblock %}
+
+{% block breadcrumbs %}
+<nav aria-label="Навигационная цепочка">
+    <ol>
+        <li><a href="{% url 'index' %}">Главная</a></li>
+        <li aria-current="page">Словарь терминов</li>
+    </ol>
+</nav>
+{% endblock %}
+
+{% block content %}
+<h2>Словарь терминов и понятий</h2>
+
+<p>
+    Здесь собраны ответы на <mark>часто задаваемые вопросы</mark> о работе кинотеатра.
+    Нажмите на вопрос, чтобы развернуть ответ.
+</p>
+
+{% if faqs %}
+<section aria-labelledby="faq-heading">
+    <h3 id="faq-heading" hidden>Список вопросов и ответов</h3>
+
+    <dl>
+        {% for faq in faqs %}
+        <dt>
+            <details>
+                <summary>{{ faq.question }}</summary>
+                <dd>
+                    <p>{{ faq.answer }}</p>
+                    <footer>
+                        <p>
+                            <small>
+                                Добавлено:
+                                <time datetime="{{ faq.created_at_utc|date:'Y-m-d\TH:i' }}">
+                                    {{ faq.created_at_local|date:"d.m.Y H:i" }}
+                                </time>
+                                (UTC:
+                                <time datetime="{{ faq.created_at_utc|date:'Y-m-d\TH:i' }}">
+                                    {{ faq.created_at_utc|date:"d.m.Y H:i" }}
+                                </time>)
+                            </small>
+                        </p>
+                    </footer>
+                </dd>
+            </details>
+        </dt>
+        {% endfor %}
+    </dl>
+</section>
+{% else %}
+<p>Вопросов пока нет. Заходите позже!</p>
+{% endif %}
+
+<hr>
+
+<aside aria-labelledby="glossary-heading">
+    <h3 id="glossary-heading">Глоссарий кинематографа</h3>
+    <dl>
+        <dt><dfn>Кинопрокат</dfn></dt>
+        <dd>Система распространения фильмов через кинотеатры.</dd>
+
+        <dt><dfn>Кинозал</dfn></dt>
+        <dd>Помещение с проектором и звуковой системой для показа фильмов.</dd>
+
+        <dt><dfn>Трейлер</dfn></dt>
+        <dd>Короткий рекламный ролик будущего фильма.</dd>
+
+        <dt><dfn><abbr title="Digital Light Processing">DLP</abbr></dfn></dt>
+        <dd>Технология цифровой проекции изображения.</dd>
+    </dl>
+</aside>
+
+<hr>
+
+<aside aria-labelledby="info-heading">
+    <h3 id="info-heading">Не нашли ответ?</h3>
+    <p>Свяжитесь с нами:</p>
+    <address>
+        <p>Телефон: <a href="tel:+375291112233">+375 (29) 111-22-33</a></p>
+        <p>Email: <a href="mailto:info@grandcinema.by">info@grandcinema.by</a></p>
+    </address>
+    <p>
+        Или <a href="{% url 'contacts' %}">посмотрите контакты сотрудников</a>.
+    </p>
+</aside>
+{% endblock %}

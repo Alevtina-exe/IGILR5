@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block meta_description %}{{ movie.title_ru }} ({{ movie.title_en }}) — описание фильма, сеансы, цена билета в кинотеатре Grand Cinema.{% endblock %}
+{% block meta_keywords %}{{ movie.title_ru }}, {{ movie.title_en }}, фильм, кинотеатр, билеты, Grand Cinema{% endblock %}
+
+{% block og_meta %}
+    <meta property="og:title" content="{{ movie.title_ru }} ({{ movie.title_en }})">
+    <meta property="og:description" content="{{ movie.description|truncatewords:20 }}">
+    <meta property="og:type" content="video.movie">
+    {% if movie.poster %}
+        <meta property="og:image" content="{{ movie.poster.url }}">
+    {% endif %}
+{% endblock %}
+
+{% block title %}{{ movie.title_ru }} — Grand Cinema{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/catalog.css' %}">{% endblock %}
+
+{% block breadcrumbs %}
+<nav aria-label="Навигационная цепочка">
+    <ol>
+        <li><a href="{% url 'index' %}">Главная</a></li>
+        <li><a href="{% url 'movies_list' %}">Афиша</a></li>
+        <li aria-current="page">{{ movie.title_ru }}</li>
+    </ol>
+</nav>
+{% endblock %}
+
+{% block content %}
+<article>
+    <header>
+        <h2>{{ movie.title_ru }}</h2>
+        <p><em>{{ movie.title_en }}</em></p>
+    </header>
+
+    {% if movie.poster %}
+    <figure>
+        <img src="{{ movie.poster.url }}" alt="Постер фильма {{ movie.title_ru }}" width="300" loading="lazy">
+        <figcaption>Постер фильма «{{ movie.title_ru }}»</figcaption>
+    </figure>
+    {% endif %}
+
+    <section aria-labelledby="desc-heading">
+        <h3 id="desc-heading">Описание</h3>
+        <p>{{ movie.description }}</p>
+    </section>
+
+    <section aria-labelledby="info-heading">
+        <h3 id="info-heading">Характеристики</h3>
+        <table border="1">
+            <caption>Информация о фильме</caption>
+            <tbody>
+                <tr>
+                    <th id="m-title-ru" scope="row">Название (рус.)</th>
+                    <td headers="m-title-ru">{{ movie.title_ru }}</td>
+                </tr>
+                <tr>
+                    <th id="m-title-en" scope="row">Название (англ.)</th>
+                    <td headers="m-title-en">{{ movie.title_en }}</td>
+                </tr>
+                <tr>
+                    <th id="m-duration" scope="row">Длительность</th>
+                    <td headers="m-duration">{{ movie.duration }} мин.</td>
+                </tr>
+                <tr>
+                    <th id="m-rating" scope="row">Рейтинг</th>
+                    <td headers="m-rating">⭐ {{ movie.rating }} / 10</td>
+                </tr>
+                <tr>
+                    <th id="m-budget" scope="row">Бюджет</th>
+                    <td headers="m-budget">${{ movie.budget }}</td>
+                </tr>
+                <tr>
+                    <th id="m-genres" scope="row">Жанры</th>
+                    <td headers="m-genres">
+                        {% for genre in movie.genres.all %}
+                            {{ genre.name }}{% if not forloop.last %}, {% endif %}
+                        {% empty %}
+                            Не указаны
+                        {% endfor %}
+                    </td>
+                </tr>
+                <tr>
+                    <th id="m-countries" scope="row">Страны</th>
+                    <td headers="m-countries">
+                        {% for country in movie.countries.all %}
+                            {{ country.name }}{% if not forloop.last %}, {% endif %}
+                        {% empty %}
+                            Не указаны
+                        {% endfor %}
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section aria-labelledby="showtimes-heading">
+        <h3 id="showtimes-heading">Ближайшие сеансы</h3>
+
+        {% if showtimes %}
+        <table border="1">
+            <caption>Расписание сеансов</caption>
+            <thead>
+                <tr>
+                    <th id="st-date" scope="col">Дата и время</th>
+                    <th id="st-hall" scope="col">Зал</th>
+                    <th id="st-price" scope="col">Цена (BYN)</th>
+                    <th id="st-action" scope="col">Действие</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for showtime in showtimes %}
+                <tr>
+                    <td headers="st-date">
+                        <time datetime="{{ showtime.start_time|date:'Y-m-d\TH:i' }}">
+                            {{ showtime.start_time|date:"d.m.Y H:i" }}
+                        </time>
+                    </td>
+                    <td headers="st-hall">{{ showtime.hall.name }}</td>
+                    <td headers="st-price">{{ showtime.ticket_price }}</td>
+                    <td headers="st-action">
+                        {% if user.is_authenticated %}
+                            <form action="{% url 'add_to_cart' showtime.id %}" method="post" style="display:inline;">
+                                {% csrf_token %}
+                                <button type="submit"
+                                        aria-label="Добавить в корзину сеанс {{ showtime.start_time|date:'d.m.Y H:i' }}">
+                                    🛒 Добавить в корзину
+                                </button>
+                            </form>
+                        {% else %}
+                            <a href="{% url 'login' %}?next={% url 'movie_detail' movie.id %}">
+                                Войти для покупки
+                            </a>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p><em>К сожалению, запланированных сеансов на этот фильм сейчас нет.</em></p>
+        {% endif %}
+    </section>
+
+    <footer>
+        <p>
+            <a href="{% url 'movies_list' %}">← Вернуться к афише</a>
+        </p>
+    </footer>
+</article>
+{% endblock %}

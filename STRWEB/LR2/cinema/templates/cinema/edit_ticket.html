@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block meta_description %}Изменение места в билете — кинотеатр Grand Cinema.{% endblock %}
+{% block meta_keywords %}изменение места, билет, Grand Cinema, кинотеатр{% endblock %}
+{% block meta_extra %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+
+{% block title %}Изменение места — Grand Cinema{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages/booking.css' %}">{% endblock %}
+
+{% block user_nav %}
+<nav aria-label="Навигация пользователя">
+    <ul>
+        <li>Привет, <strong>{{ user.username }}</strong></li>
+        <li><a href="{% url 'profile' %}">Личный кабинет</a></li>
+        <li><a href="{% url 'cart' %}">Корзина</a></li>
+        <li>
+            <form action="{% url 'logout' %}" method="post" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit">Выйти</button>
+            </form>
+        </li>
+    </ul>
+</nav>
+{% endblock %}
+
+{% block breadcrumbs %}
+<nav aria-label="Навигационная цепочка">
+    <ol>
+        <li><a href="{% url 'index' %}">Главная</a></li>
+        <li><a href="{% url 'profile' %}">Личный кабинет</a></li>
+        <li aria-current="page">Изменение места</li>
+    </ol>
+</nav>
+{% endblock %}
+
+{% block content %}
+<article>
+    <header>
+        <h2>Изменение места в билете</h2>
+    </header>
+
+    <section aria-labelledby="ticket-info-heading">
+        <h3 id="ticket-info-heading">Информация о билете</h3>
+
+        <table border="1">
+            <caption>Текущие параметры билета</caption>
+            <tbody>
+                <tr>
+                    <th id="ti-movie" scope="row">Фильм</th>
+                    <td headers="ti-movie">{{ movie.title_ru }}</td>
+                </tr>
+                <tr>
+                    <th id="ti-hall" scope="row">Зал</th>
+                    <td headers="ti-hall">{{ showtime.hall.name }}</td>
+                </tr>
+                <tr>
+                    <th id="ti-time" scope="row">Сеанс</th>
+                    <td headers="ti-time">
+                        <time datetime="{{ showtime.start_time|date:'Y-m-d\TH:i' }}">
+                            {{ showtime.start_time|date:"d.m.Y H:i" }}
+                        </time>
+                    </td>
+                </tr>
+                <tr>
+                    <th id="ti-current" scope="row">Текущее место</th>
+                    <td headers="ti-current">Ряд {{ ticket.row }}, Место {{ ticket.seat }}</td>
+                </tr>
+                <tr>
+                    <th id="ti-price" scope="row">Цена</th>
+                    <td headers="ti-price">{{ showtime.ticket_price }} BYN</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <hr>
+
+    <section aria-labelledby="hall-heading">
+        <h3 id="hall-heading">Схема зала</h3>
+
+        <p>Выберите новое место из свободных.</p>
+        <p><strong>ЭКРАН</strong></p>
+
+        {% for row in hall_structure %}
+        <p>
+            <span>Ряд {{ row.row_number }}:</span>
+            {% for seat in row.seats %}
+                {% if seat.is_booked %}
+                    <span title="Занято">[X] {{ seat.number }}</span>
+                {% elif seat.is_current %}
+                    <span title="Ваше текущее место">[Т] {{ seat.number }}</span>
+                {% else %}
+                    <span title="Свободно">[ ] {{ seat.number }}</span>
+                {% endif %}
+            {% endfor %}
+        </p>
+        {% endfor %}
+
+        <p>
+            <small>
+                Обозначения:
+                <strong>[X]</strong> — занято,
+                <strong>[Т]</strong> — ваше текущее,
+                <strong>[ ]</strong> — свободно.
+            </small>
+        </p>
+    </section>
+
+    <hr>
+
+    <section aria-labelledby="form-heading">
+        <h3 id="form-heading">Выбор нового места</h3>
+
+        <form method="post" action="{% url 'edit_ticket' ticket.id %}" novalidate>
+            {% csrf_token %}
+
+            <fieldset>
+                <legend>Укажите новое место</legend>
+
+                <p>
+                    <label for="selected_row">Ряд:</label>
+                    <input type="number" id="selected_row" name="row"
+                           value="{{ ticket.row }}" min="1"
+                           max="{{ showtime.hall.rows_count }}" required>
+                </p>
+
+                <p>
+                    <label for="selected_seat">Место:</label>
+                    <input type="number" id="selected_seat" name="seat"
+                           value="{{ ticket.seat }}" min="1"
+                           max="{{ showtime.hall.seats_per_row }}" required>
+                </p>
+
+                <p>
+                    <button type="submit">Сохранить изменения</button>
+                    <a href="{% url 'profile' %}">
+                        <button type="button">Отмена</button>
+                    </a>
+                </p>
+            </fieldset>
+        </form>
+    </section>
+</article>
+{% endblock %}
